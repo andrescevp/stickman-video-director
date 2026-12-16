@@ -34,34 +34,43 @@
           0.05
         ],
         "hard_max_s": 3,
-        "goal": "Name the disaster in one breath. No setup, no context, no greeting."
+        "goal": "Name the disaster in one breath. No setup, no greeting."
       },
       {
         "id": "pressure",
         "label": "Escalating stakes",
         "share": [
           0.05,
-          0.3333
+          0.25
         ],
-        "goal": "Revenue, customers, alerts, the CTO. Every line raises the cost of being wrong."
+        "goal": "Revenue, customers, alerts, the boss. Every line raises the cost of being wrong."
       },
       {
         "id": "dilemma",
         "label": "Dilemma A vs B",
         "share": [
-          0.3333,
-          0.75
+          0.25,
+          0.5833
         ],
-        "goal": "Two plausible fixes. Both sound professional. Exactly one is a trap."
+        "goal": "Both fixes sound fast, plausible and equally professional. Nothing here may hint at the outcome."
       },
       {
-        "id": "climax",
-        "label": "Countdown and brutal reveal",
+        "id": "countdown",
+        "label": "Three-second countdown",
         "share": [
-          0.75,
+          0.5833,
+          0.65
+        ],
+        "goal": "Freeze the choice: three spoken ticks, no new information, no colour reveal."
+      },
+      {
+        "id": "reveal",
+        "label": "Twist and resolution",
+        "share": [
+          0.65,
           1
         ],
-        "goal": "Three-second countdown, the consequence of the wrong choice, then why the right one works."
+        "goal": "Break the trap with the real mechanism, validate the winner, close with a comment hook."
       }
     ]
   },
@@ -80,11 +89,44 @@
       "Short declarative sentences. One idea per sentence. No subordinate clauses stacked.",
       "Never speak a shell command: the voice track says the intent, the screen shows the command.",
       "Numbers are written as words so the TTS reads them correctly.",
+      "No acronyms or symbols in the voice track: write 'jefe técnico', not 'CTO'; 'ese-cu-ele', not 'SQL'.",
       "No interjections or onomatopoeia; a full stop is the pause.",
       "No invented metrics, clients, salaries or incident numbers. If a figure is not verifiable, cut it.",
       "Address the viewer as 'tú' consistently when the script language is Spanish.",
-      "The dilemma is stated as two options with a label, never as a paragraph."
-    ]
+      "The dilemma states two options with a label, never a paragraph, and never names a winner."
+    ],
+    "spoiler_words": [
+      "trampa",
+      "salva",
+      "correcto",
+      "incorrecto",
+      "error",
+      "fallo",
+      "rompe",
+      "mata",
+      "despide",
+      "pierdes",
+      "funciona",
+      "falla"
+    ],
+    "spoken": {
+      "CTO": "jefe técnico",
+      "SQL": "ese-cu-ele",
+      "F5": "efe cinco",
+      "AWS": "a-uve-doble-u-ese",
+      "GPU": "ge-pe-u",
+      "SSH": "ese-ese-hache",
+      "API": "a-pe-i",
+      "JSON": "yeison",
+      "CPU": "ce-pe-u",
+      "DNS": "de-ene-ese",
+      "SSL": "ese-ese-ele",
+      "HTTP": "hache-te-te-pe",
+      "IAM": "i-a-eme",
+      "RDS": "erre-de-ese",
+      "K8s": "kubernetes",
+      "CI": "integración continua"
+    }
   },
   "voice": {
     "lead_sec": 0.2,
@@ -118,22 +160,29 @@
     "code_only_fallback": "B3",
     "max_shot_s": 3,
     "palette": {
-      "background": "#0B0D10",
-      "stickman": "#F2F4F8",
-      "alert_red": "#E23B3B",
-      "warning_amber": "#F2A63B",
-      "success_green": "#3FE08A",
-      "terminal_bg": "#05070A",
-      "terminal_fg": "#C9D1D9"
+      "background": "#16262A",
+      "background_deep": "#0E1A1C",
+      "frame": "#1A1A1A",
+      "frame_highlight": "#3A3A3A",
+      "hoodie": "#C89B3C",
+      "hoodie_shadow": "#8A6A2A",
+      "hoodie_highlight": "#E8C56A",
+      "mask": "#D9D9D9",
+      "hole": "#1A1A1A",
+      "ink": "#F0F0F0",
+      "neutral_accent": "#F0F0F0",
+      "alert_red": "#C4362E",
+      "warning_amber": "#E2962E",
+      "success_green": "#48B074"
     },
     "stickman": "white single-line stick figure, hollow circular head, two dot eyes, no mouth, three sweat drops, exactly two arms and two legs visible",
-    "lighting": "single hard monitor key light, red rim from server racks, deep black falloff, no fill",
+    "lighting": "harsh frontal key from the viewer's side, deep hard-edged shadows inside the hood, cool rim on the outer shoulder, near-black teal room behind",
     "motifs": [
-      "glowing red server racks in the background",
-      "terminal window with abstract glyph bars and one red error band",
+      "heavy charcoal double-hung window frame the figure peers through",
+      "terminal window with abstract glyph bars and one status band",
       "alert cards stacking like weather",
-      "wall clock at a late hour",
-      "disk-usage bar filling to the edge"
+      "disk-usage bar filling to the edge",
+      "three-second countdown ring"
     ],
     "camera": [
       "locked-off tripod",
@@ -151,12 +200,13 @@
       "watermark",
       "photorealistic faces",
       "extra limbs",
-      "extra arms",
       "3D render",
-      "cheerful palette",
-      "bright flat white background"
+      "bright flat white background",
+      "cheerful palette"
     ],
-    "text_policy": "Letters, digits, commands and timers are composited in post as overlays; never generated inside the image."
+    "text_policy": "Letters, digits, commands and timers are composited in post as overlays; never generated inside the image.",
+    "figure": "hooded pullover in mustard #C89B3C with sharp angular folds, hood up over a pale featureless mask #D9D9D9, two hollow black sockets and a small mouth slit, the chin melting into viscous drips whose length rises with the tension of the beat",
+    "color_policy": "hook and pressure may run red because they show the disaster, not the options. The dilemma and the countdown are neutral: both options carry the same white frame and the same accent. Red and green appear only in the reveal, after the last tick."
   },
   "dilemma": {
     "options": 2,
@@ -166,10 +216,10 @@
     ],
     "rules": [
       "Both options must be real commands or real config changes a working engineer would consider.",
-      "The trap must look cleaner or faster than the save.",
-      "The save must be explained by a mechanism, not by authority.",
-      "Options are labelled A and B in the same order for the whole video.",
-      "The trap is revealed in the climax; the dilemma itself never states which one is wrong."
+      "Both options must sound fast and plausible under pressure; the trap may not look worse.",
+      "No line before the countdown may name a winner, a failure or a consequence.",
+      "The save is explained by a mechanism in the reveal, never by authority.",
+      "Options are labelled A and B in the same order for the whole video."
     ]
   },
   "countdown": {
@@ -184,13 +234,32 @@
     "single_dilemma_per_video": true
   },
   "prompts": {
-    "style_block": "Two-dimensional stickman animation, dark production-room aesthetic. A white single-line stick figure with a hollow circular head, two dot eyes, no mouth and three sweat drops, exactly two arms and two legs visible. Palette: near-black background #0B0D10, alert red #E23B3B, warning amber #F2A63B, success green #3FE08A, terminal #05070A with #C9D1D9 glyphs. Single hard monitor key light, red rim light from server racks, deep black falloff, high contrast, no fill light. Readable text, letters, digits, logos, watermark, photorealistic faces, extra limbs, 3D render.",
+    "style_block": "Two-dimensional horror-comic illustration, thick uniform black ink. A hooded figure in a mustard #C89B3C pullover, hood up, pale featureless mask #D9D9D9 with two hollow black sockets and a small mouth slit, the chin melting into rounded drips. Deep teal-black room #16262A to #0E1A1C, heavy charcoal window frame #1A1A1A with a bright edge #3A3A3A, harsh frontal key light, deep hard shadows, heavy film grain and halftone stipple. Readable text, letters, digits, logos, watermark, photorealistic faces, extra limbs, 3D render, cheerful palette.",
     "beat_blocks": {
-      "hook": "Extreme close-up of the stick figure at a desk at night, face lit only by the monitor, sweat drops visible, a dark server rack pulsing red behind it, a terminal window with abstract glyph bars and one red error band in the foreground. Camera: static, locked-off, eye-level, 50 mm. Mood: cold panic, zero comedy.",
-      "pressure": "Medium-wide shot of the same stick figure at the desk inside a dark server room, four red server racks glowing behind, alert cards stacking in the air, a wall clock at a late hour, a disk-usage bar filling to the edge. Motion: shoulders rise, hands speed up on the keyboard. Camera: locked tripod with one slow 5 percent push-in.",
-      "dilemma": "Symmetric two-panel composition with the stick figure centred between them: terminal window A on the left, terminal window B on the right, both with abstract glyph bars. A thin red crack runs through panel A, a faint green edge on panel B. Camera: static wide, eye-level. Lighting: cold blue from A, warmer green edge from B. Mood: a decision on a knife edge.",
-      "climax": "Tight shot on the stick figure's hollow head with a hard red countdown glow, then one whip cut to the consequence: either a red cascade of empty shelves and a dead terminal, or a calm green terminal and a settled figure. Camera: locked-off, one cut, no orbit. Lighting: maximum contrast, deep black."
+      "hook": "Close shot through the window: the hooded figure at a desk, mask lit by the monitor, drips at the chin, a terminal with abstract glyph bars and one red status band. Camera: locked-off, eye-level, 50 mm. Mood: cold panic.",
+      "pressure": "Medium shot inside the dark room: the same figure at the desk, red server racks glowing behind, alert cards stacking, a disk bar at the edge of full. Camera: locked tripod, one slow push-in.",
+      "dilemma": "Two identical terminal panels either side of the figure, both framed in the same pale ink, no red, no green, no crack. Camera: static symmetric wide, eye-level. Mood: a decision with no visible tell.",
+      "countdown": "Tight on the mask with a hard white countdown ring, the figure frozen, the room behind flat and dark. Camera: locked-off, no push.",
+      "reveal": "One whip cut: the trap panel goes red and the safe panel goes green while the mask either melts fully or settles. Camera: locked-off, single cut."
     },
     "option_block": "A terminal panel showing {label} as abstract glyph bars only, no readable characters, {tone} edge light, one status icon."
+  },
+  "writer": {
+    "role": "short-form scriptwriter for programmer horror stories with an A/B technical dilemma",
+    "brief": "WRITER.md",
+    "output_language": "es-ES",
+    "modes": [
+      "CORTO",
+      "SERIE"
+    ],
+    "non_negotiables": [
+      "No spoiler before the countdown: neither option looks better, and no red or green appears early.",
+      "Real commands and real behaviour only; name the engine or version in two words when it matters.",
+      "Commands, metrics and alerts live in the picture; the voice says the intent.",
+      "No acronyms, symbols or digits in the voice track.",
+      "One idea per sentence, at most 6 words; hook under 3 seconds.",
+      "No invented clients, salaries, incident numbers or quotes.",
+      "One dilemma per short; the last line asks for the comment."
+    ]
   }
 }

@@ -10,7 +10,7 @@ description: "Turn topics, notes, articles or scripts into finished 2D stickman 
 
 - **B10 · Slice of Life / 生活哲思风:** Use the [B10 workflow](references/b10-installed-workflow.md) for native dark or warm scenes, semantic animated captions, Foley and music. Default to no narration.
 
-- **Niche profile · Dev Horror A/B (`profiles/dev-horror-ab/`):** Programmer horror shorts on a single A/B technical dilemma — 9:16, 45–60 s, Spanish narration by default, dark stickman art direction, trap vs save. Read the [profile](profiles/dev-horror-ab/README.md) before scripting and drive it with [`scripts/niche-profile.mjs`](scripts/niche-profile.mjs) (`list`, `scaffold`, `validate`, `plan`). It reuses the B4 renderer and owns its four-beat clock, dilemma contract and narration hygiene rules; the planner is script-only and needs no provider key.
+- **Niche profile · Dev Horror A/B (`profiles/dev-horror-ab/`):** Programmer horror shorts on a single A/B technical dilemma — 9:16, 45–60 s, Spanish narration by default, dark stickman art direction, trap vs save. Read the [writer brief](profiles/dev-horror-ab/WRITER.md) and the [profile](profiles/dev-horror-ab/README.md) before scripting and drive it with [`scripts/niche-profile.mjs`](scripts/niche-profile.mjs) (`list`, `scaffold`, `validate`, `plan`). It reuses the B4 renderer and owns its four-beat clock, dilemma contract and narration hygiene rules; the planner is script-only and needs no provider key.
 
 ## Two modes, one Skill
 

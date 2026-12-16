@@ -28,9 +28,9 @@ test('the dev-horror profile is discoverable and Spanish-first', () => {
 test('the narrative clock reproduces the 0-3 / 3-20 / 20-45 / 45-60 brief at 60 s', () => {
   const profile = loadProfile(PROFILE);
   const ids = profile.timeline.beats.map(b => b.id);
-  assert.deepEqual(ids, ['hook', 'pressure', 'dilemma', 'climax']);
+  assert.deepEqual(ids, ['hook', 'pressure', 'dilemma', 'countdown', 'reveal']);
   const at = t => profile.timeline.beats.map(b => [Math.round(b.share[0] * t), Math.round(b.share[1] * t)]);
-  assert.deepEqual(at(60), [[0, 3], [3, 20], [20, 45], [45, 60]]);
+  assert.deepEqual(at(60), [[0, 3], [3, 15], [15, 35], [35, 39], [39, 60]]);
   assert.equal(profile.timeline.beats[0].hard_max_s, 3);
   assert.equal(profile.visual.max_shot_s, 3);
   assert.equal(profile.countdown.from, 3);
@@ -55,9 +55,9 @@ test('voice, palette and prompt blocks are complete for every allowed language',
   }
   assert.match(profile.voice.multilingual_override.name, /MultilingualNeural$/, 'English terms need a code-switching voice option');
   assert.match(profile.voice.multilingual_override.when, /English technical terms/);
-  for (const key of ['background', 'stickman', 'alert_red', 'success_green']) assert.match(profile.visual.palette[key], /^#[0-9A-F]{6}$/i);
-  for (const beat of ['hook', 'pressure', 'dilemma', 'climax']) assert.ok(profile.prompts.beat_blocks[beat].length > 80, `thin prompt block for ${beat}`);
-  assert.match(profile.prompts.style_block, /hollow circular head/);
+  for (const key of ['background', 'hoodie', 'mask', 'alert_red', 'warning_amber', 'success_green']) assert.match(profile.visual.palette[key], /^#[0-9A-F]{6}$/i);
+  for (const beat of ['hook', 'pressure', 'dilemma', 'countdown', 'reveal']) assert.ok(profile.prompts.beat_blocks[beat].length > 80, `thin prompt block for ${beat}`);
+  assert.match(profile.prompts.style_block, /pale featureless mask/);
   assert.match(profile.prompts.style_block, /Readable text, letters, digits/);
   assert.match(profile.visual.text_policy, /composited in post/);
 });
@@ -83,10 +83,10 @@ test('scaffold produces a fillable four-beat skeleton with budgets and prompts',
   const profile = loadProfile(PROFILE);
   const skeleton = scaffold('git rebase vs merge on a shared release branch', profile);
   assert.equal(skeleton.lang, 'es-ES');
-  assert.deepEqual(Object.keys(skeleton.beats), ['hook', 'pressure', 'dilemma', 'climax']);
+  assert.deepEqual(Object.keys(skeleton.beats), ['hook', 'pressure', 'dilemma', 'countdown', 'reveal']);
   assert.deepEqual(skeleton.beats.dilemma.options.map(o => o.verdict), ['trap', 'save']);
-  assert.equal(skeleton.beats.climax.countdown.from, 3);
-  assert.ok(skeleton.beats.pressure.target_words > 30);
+  assert.equal(skeleton.beats.countdown.countdown.from, 3);
+  assert.ok(skeleton.beats.pressure.target_words > 18);
   assert.ok(skeleton.beats.hook.target_words <= 9, 'the hook budget must fit three seconds');
   assert.ok(skeleton.beats.hook.window_s.end <= 3);
 });
@@ -97,7 +97,7 @@ test('the planner rejects the ways this niche goes wrong', () => {
   const cases = {
     'shell command in the voice track': s => { s.beats.dilemma.narration[1] = 'Opción A: rm -f payments.log.'; },
     'digits in the voice track': s => { s.beats.pressure.narration[0] = 'El disco está al 100 por cien.'; },
-    'missing countdown': s => { delete s.beats.climax.countdown; },
+    'missing countdown': s => { delete s.beats.countdown.countdown; },
     'two traps': s => { s.beats.dilemma.options[1].verdict = 'trap'; },
     'single option': s => { s.beats.dilemma.options.pop(); },
     'trap without failure mode': s => { delete s.beats.dilemma.options[0].failure_mode; },
@@ -132,7 +132,7 @@ test('the CLI validates the example and writes the three artifacts without a pro
   assert.deepEqual([scenes.width, scenes.height], [720, 1280]);
   assert.equal(scenes.shots.length, summary.shots);
   assert.equal(tts.lines.length, summary.shots);
-  assert.equal(planJson.timeline.length, 4);
+  assert.equal(planJson.timeline.length, 5);
   assert.ok(scenes.shots.every(s => s.prompt && s.prompt.includes('Shot length') && s.caption));
   fs.rmSync(out, {recursive: true, force: true});
 });

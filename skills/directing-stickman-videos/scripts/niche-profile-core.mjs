@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 
 export const ROOT = fileURLToPath(new URL('../', import.meta.url));
 export const PROFILES_DIR = path.join(ROOT, 'profiles');
-export const BEAT_IDS = ['hook', 'pressure', 'dilemma', 'climax'];
+export const BEAT_IDS = ['hook', 'pressure', 'dilemma', 'countdown', 'reveal'];
 
 const words = text => String(text || '').trim().split(/\s+/).filter(Boolean).length;
 const round = (n, p = 2) => Number(n.toFixed(p));
@@ -150,10 +150,13 @@ export function plan(script, profile) {
       const option = beats.dilemma.options.find(o => shot.text.includes(`${o.label}:`));
       if (option) shot.overlay = {kind: 'command', label: option.label, command: option.command, verdict: option.verdict};
     }
-    if (shot.beat === 'climax') {
+    if (shot.beat === 'countdown') {
       const tick = TICK[shot.text.trim().replace(/\.$/, '').toLowerCase()];
       if (tick) shot.overlay = {kind: 'countdown', digit: tick};
     }
+    // Colour state: neutral until the reveal, so the picture cannot spoil the choice.
+    shot.color_state = shot.beat === 'reveal' ? 'reveal'
+      : ['dilemma', 'countdown'].includes(shot.beat) ? 'neutral' : 'alert';
   }
 
   const lang = script.lang || profile.language.default;
@@ -178,23 +181,48 @@ export function plan(script, profile) {
     }
   }
 
-  // Countdown contract.
-  const climax = beats.climax || {};
-  if (!climax.countdown) errors.push('Climax is missing the countdown block');
+  // Countdown beat: its own segment between the dilemma and the reveal.
+  const count = beats.countdown || {};
+  if (!count.countdown) errors.push('The countdown beat is missing its countdown block');
   else {
-    const from = Number(climax.countdown.from);
-    if (from !== profile.countdown.from) errors.push(`Countdown must start at ${profile.countdown.from}, got ${climax.countdown.from}`);
-    const ticks = shots.filter(s => s.beat === 'climax' && s.overlay && s.overlay.kind === 'countdown').length;
+    const from = Number(count.countdown.from);
+    if (from !== profile.countdown.from) errors.push(`Countdown must start at ${profile.countdown.from}, got ${count.countdown.from}`);
+    const ticks = shots.filter(s => s.beat === 'countdown' && s.overlay && s.overlay.kind === 'countdown').length;
     if (ticks !== profile.countdown.from) errors.push(`Countdown needs ${profile.countdown.from} spoken ticks, found ${ticks}`);
   }
-  if (!climax.consequence) errors.push('Climax is missing "consequence" (the brutal result of the wrong choice)');
-  if (!climax.why_right) errors.push('Climax is missing "why_right" (the mechanism that saves production)');
+
+  // Reveal beat: the only place allowed to name an outcome.
+  const reveal = beats.reveal || {};
+  if (!reveal.consequence) errors.push('Reveal is missing "consequence" (the brutal result of the wrong choice)');
+  if (!reveal.why_right) errors.push('Reveal is missing "why_right" (the mechanism that saves production)');
+  if (!reveal.cta) errors.push('Reveal is missing "cta" (the closing line that invites the comment)');
 
   // Narration hygiene: commands and digits never enter the voice track.
   for (const shot of shots) {
     const tokens = shellTokens(shot.text);
     if (tokens.length) errors.push(`Narration in beat "${shot.beat}" contains shell tokens (${tokens.join(', ')}): "${shot.text}"`);
     if (/\d/.test(shot.text)) errors.push(`Narration in beat "${shot.beat}" contains digits: "${shot.text}"`);
+  }
+
+  // Voice hygiene: acronyms and symbol tokens are read badly or not at all.
+  const spoken = profile.narration.spoken || {};
+  for (const shot of shots) {
+    for (const raw of shot.text.split(/[\s,;:]+/)) {
+      const token = raw.replace(/[.,!?¡¿"']/g, '');
+      if (!token) continue;
+      if (/^[A-ZÁÉÍÓÚÑ]{2,}$/.test(token) && !spoken[token]) {
+        errors.push(`Narration says "${token}" and the TTS will spell it wrong; rewrite the line or add it to narration.spoken`);
+      }
+      if (/[\\/_#$%&*@|<>~^\`]/.test(token)) {
+        errors.push(`Narration contains the symbol token "${token}"; symbols belong in on_screen_text, not in the voice`);
+      }
+    }
+  }
+
+  // Anti-spoiler: nothing before the countdown may name an outcome.
+  for (const shot of shots.filter(s => ['hook', 'pressure', 'dilemma'].includes(s.beat))) {
+    const hit = (profile.narration.spoiler_words || []).find(w => new RegExp(`\\b${w}\\b`, 'i').test(shot.text));
+    if (hit) errors.push(`Beat "${shot.beat}" spoils the dilemma with "${hit}": "${shot.text}"`);
   }
 
   if (script.profile && script.profile !== profile.id) errors.push(`Script targets profile "${script.profile}", not "${profile.id}"`);
@@ -255,10 +283,14 @@ export function scaffold(topic, profile, lang) {
           {label: 'B', command: '<the safe command>', verdict: 'save', appeal: '<why it looks slower or uglier>', why_it_works: '<the mechanism>'},
         ];
       }
-      if (beat.id === 'climax') {
+      if (beat.id === 'countdown') {
         skeleton.countdown = {from: profile.countdown.from};
+        skeleton.narration = ['Tienes tres segundos.', 'Tres.', 'Dos.', 'Uno.'];
+      }
+      if (beat.id === 'reveal') {
         skeleton.consequence = '<what the trap costs>';
         skeleton.why_right = '<why the save works>';
+        skeleton.cta = '<the closing line that asks the viewer to comment>';
       }
       return [beat.id, skeleton];
     })),

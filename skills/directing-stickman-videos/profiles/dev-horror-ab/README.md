@@ -9,6 +9,13 @@ renderer (`visual.preferred_style`) and adds the parts a generic style does not
 own: a fixed four-beat narrative clock, a dilemma contract, narration hygiene
 rules and a dark art-direction block.
 
+## Who writes it
+
+The writing contract is [`WRITER.md`](WRITER.md): the screenwriter role, the
+anti-spoiler rule, the voice-hygiene map, both modes (`CORTO` and the branching
+`SERIE`) and the exact JSON the planner reads. Read it before scripting; the
+validator only enforces what a machine can check.
+
 ## Format
 
 | Field | Value |

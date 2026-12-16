@@ -7,56 +7,48 @@
     "hook": {
       "narration": [
         "Disco lleno en producción."
-      ],
-      "visual": "Extreme close-up: stick figure at the desk, monitor glow, red error band, sweat drops."
+      ]
     },
     "pressure": {
       "narration": [
         "Pagos, caídos.",
-        "El servidor de pagos no escribe.",
+        "El servidor no escribe.",
         "Los cobros se encolan.",
-        "Las alertas suenan una tras otra.",
-        "El CTO pregunta en el canal.",
-        "Cada minuto caído pierde clientes.",
-        "Y el reloj no perdona."
-      ],
-      "visual": "Medium-wide: dark server room, four red racks, alert cards stacking, disk bar at the edge."
+        "Las alertas suenan sin parar.",
+        "El jefe pregunta en el canal.",
+        "Cada minuto pierde clientes."
+      ]
     },
     "dilemma": {
       "narration": [
         "Tienes dos comandos delante.",
-        "Solo uno te salva.",
+        "Los dos liberan el disco.",
         "Opción A: borrar el fichero.",
-        "Suena limpio y rápido.",
-        "Pero el proceso sigue escribiendo.",
-        "El espacio no vuelve.",
-        "Y el fichero pierde su nombre.",
+        "Es rápido y deja todo limpio.",
         "Opción B: vaciar el fichero.",
-        "El descriptor sigue abierto.",
-        "El proceso no se entera.",
-        "El espacio se libera de verdad.",
-        "Los pagos vuelven a entrar."
+        "Tarda un poco más.",
+        "Y respeta el nombre."
       ],
-      "visual": "Symmetric two-panel: terminal A with a red crack, terminal B with a green edge, figure centred.",
       "options": [
         {
           "label": "A",
           "command": "rm -f payments.log",
           "verdict": "trap",
-          "appeal": "parece lo más limpio: borras el fichero y el directorio queda ordenado",
-          "failure_mode": "el proceso mantiene el descriptor abierto; el espacio no se libera y el log se pierde para siempre"
+          "appeal": "es lo más rápido: el directorio queda limpio al instante",
+          "failure_mode": "el proceso mantiene el descriptor abierto; el espacio no se libera y el log se pierde"
         },
         {
           "label": "B",
           "command": "truncate -s 0 payments.log",
           "verdict": "save",
-          "appeal": "parece un truco sucio que deja el fichero ahí ocupando sitio",
-          "why_it_works": "mismo inodo y mismo descriptor abierto: el proceso sigue escribiendo en el hueco y el espacio vuelve al sistema"
+          "appeal": "deja el fichero ahí ocupando sitio, parece un apaño sucio",
+          "why_it_works": "mismo inodo y mismo descriptor: el proceso sigue escribiendo y el espacio vuelve al sistema"
         }
       ]
     },
-    "climax": {
+    "countdown": {
       "narration": [
+        "Tienes tres segundos.",
         {
           "text": "Tres.",
           "hold_s": 1
@@ -68,18 +60,26 @@
         {
           "text": "Uno.",
           "hold_s": 1
-        },
-        "Opción A: pierdes el fichero.",
-        "Y el disco sigue lleno.",
-        "Opción B: el proceso aguanta.",
-        "Respeta siempre el descriptor abierto."
+        }
       ],
-      "visual": "Tight on the hollow head with red countdown glow, one whip cut to the consequence.",
       "countdown": {
         "from": 3
-      },
-      "consequence": "Con la opción A el disco sigue al cien por cien, el log desaparece y el incidente se alarga.",
-      "why_right": "La opción B trunca el inodo abierto: el proceso sigue escribiendo y el espacio se libera sin reiniciar nada."
+      }
+    },
+    "reveal": {
+      "narration": [
+        "Opción A: el espacio no vuelve.",
+        "El proceso sigue escribiendo.",
+        "En un fichero sin nombre.",
+        "Y el disco sigue lleno.",
+        "Opción B: el espacio se libera.",
+        "El descriptor sigue abierto.",
+        "Los pagos vuelven a entrar.",
+        "¿Sobreviviste o te despidieron?"
+      ],
+      "consequence": "Con la opción A el disco sigue lleno, el log desaparece y el incidente se alarga.",
+      "why_right": "La opción B trunca el inodo abierto: el proceso sigue escribiendo y el espacio se libera sin reiniciar nada.",
+      "cta": "¿Sobreviviste o te despidieron?"
     }
   }
 }
