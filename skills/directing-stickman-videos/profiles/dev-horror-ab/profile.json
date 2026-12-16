@@ -1,0 +1,156 @@
+{
+  "id": "dev-horror-ab",
+  "version": 1,
+  "title": "Programmer Horror Stories · A/B Technical Dilemmas",
+  "summary": "9:16 short where a production incident forces a binary technical choice: one option is a fatal trap, the other saves production. Dark stickman aesthetic, tense fast narration.",
+  "docs_language": "en",
+
+  "language": {
+    "default": "es-ES",
+    "allowed": ["es-ES", "es-MX", "en-US"],
+    "note": "Script and narration language is configurable; all code, comments and docs stay in English."
+  },
+
+  "format": {
+    "ratio": "9:16",
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "duration_s": {"min": 45, "max": 60, "target": 52}
+  },
+
+  "timeline": {
+    "beats": [
+      {
+        "id": "hook",
+        "label": "Instant production nightmare",
+        "share": [0, 0.05],
+        "hard_max_s": 3,
+        "goal": "Name the disaster in one breath. No setup, no context, no greeting."
+      },
+      {
+        "id": "pressure",
+        "label": "Escalating stakes",
+        "share": [0.05, 0.3333],
+        "goal": "Revenue, customers, alerts, the CTO. Every line raises the cost of being wrong."
+      },
+      {
+        "id": "dilemma",
+        "label": "Dilemma A vs B",
+        "share": [0.3333, 0.75],
+        "goal": "Two plausible fixes. Both sound professional. Exactly one is a trap."
+      },
+      {
+        "id": "climax",
+        "label": "Countdown and brutal reveal",
+        "share": [0.75, 1],
+        "goal": "Three-second countdown, the consequence of the wrong choice, then why the right one works."
+      }
+    ]
+  },
+
+  "narration": {
+    "tone": "fast, tense, punchy, direct, colloquial",
+    "max_words_per_line": 14,
+    "max_words_per_sentence": 9,
+    "min_words_per_line": 2,
+    "wps": {"min": 2.3, "max": 3.5, "planning": 3.0},
+    "rules": [
+      "Short declarative sentences. One idea per sentence. No subordinate clauses stacked.",
+      "Never speak a shell command: the voice track says the intent, the screen shows the command.",
+      "Numbers are written as words so the TTS reads them correctly.",
+      "No interjections or onomatopoeia; a full stop is the pause.",
+      "No invented metrics, clients, salaries or incident numbers. If a figure is not verifiable, cut it.",
+      "Address the viewer as 'tú' consistently when the script language is Spanish.",
+      "The dilemma is stated as two options with a label, never as a paragraph."
+    ]
+  },
+
+  "voice": {
+    "lead_sec": 0.2,
+    "tail_sec": 0.35,
+    "by_lang": {
+      "es-ES": {"name": "es-ES-AlvaroNeural", "rate": "+8%", "delivery": "tense male narrator, peninsular Spanish, no theatre"},
+      "es-MX": {"name": "es-MX-JorgeNeural", "rate": "+8%", "delivery": "tense male narrator, neutral Latin American Spanish, no theatre"},
+      "en-US": {"name": "en-US-AndrewMultilingualNeural", "rate": "+10%", "delivery": "tense male narrator, General American, no theatre"}
+    },
+    "multilingual_override": {
+      "name": "en-US-AndrewMultilingualNeural",
+      "when": "the script carries several English technical terms in one sentence; this voice code-switches instead of reading them with Spanish phonetics",
+      "note": "Keep the frozen voice for the whole video; never switch mid-short."
+    }
+  },
+
+  "visual": {
+    "preferred_style": "B4",
+    "portrait_native": true,
+    "code_only_fallback": "B3",
+    "max_shot_s": 3,
+    "palette": {
+      "background": "#0B0D10",
+      "stickman": "#F2F4F8",
+      "alert_red": "#E23B3B",
+      "warning_amber": "#F2A63B",
+      "success_green": "#3FE08A",
+      "terminal_bg": "#05070A",
+      "terminal_fg": "#C9D1D9"
+    },
+    "stickman": "white single-line stick figure, hollow circular head, two dot eyes, no mouth, three sweat drops, exactly two arms and two legs visible",
+    "lighting": "single hard monitor key light, red rim from server racks, deep black falloff, no fill",
+    "motifs": [
+      "glowing red server racks in the background",
+      "terminal window with abstract glyph bars and one red error band",
+      "alert cards stacking like weather",
+      "wall clock at a late hour",
+      "disk-usage bar filling to the edge"
+    ],
+    "camera": ["locked-off tripod", "eye-level", "50 mm", "one slow 5 percent push-in", "no orbit, no arc"],
+    "exclusions": [
+      "readable text",
+      "letters",
+      "digits",
+      "logos",
+      "brand marks",
+      "watermark",
+      "photorealistic faces",
+      "extra limbs",
+      "extra arms",
+      "3D render",
+      "cheerful palette",
+      "bright flat white background"
+    ],
+    "text_policy": "Letters, digits, commands and timers are composited in post as overlays; never generated inside the image."
+  },
+
+  "dilemma": {
+    "options": 2,
+    "verdicts": ["trap", "save"],
+    "rules": [
+      "Both options must be real commands or real config changes a working engineer would consider.",
+      "The trap must look cleaner or faster than the save.",
+      "The save must be explained by a mechanism, not by authority.",
+      "Options are labelled A and B in the same order for the whole video.",
+      "The trap is revealed in the climax; the dilemma itself never states which one is wrong."
+    ]
+  },
+
+  "countdown": {"from": 3, "step": 1, "seconds": 3},
+
+  "guardrails": {
+    "commands_on_screen_only": true,
+    "digits_as_words": true,
+    "no_invented_metrics": true,
+    "single_dilemma_per_video": true
+  },
+
+  "prompts": {
+    "style_block": "Two-dimensional stickman animation, dark production-room aesthetic. A white single-line stick figure with a hollow circular head, two dot eyes, no mouth and three sweat drops, exactly two arms and two legs visible. Palette: near-black background #0B0D10, alert red #E23B3B, warning amber #F2A63B, success green #3FE08A, terminal #05070A with #C9D1D9 glyphs. Single hard monitor key light, red rim light from server racks, deep black falloff, high contrast, no fill light. Readable text, letters, digits, logos, watermark, photorealistic faces, extra limbs, 3D render.",
+    "beat_blocks": {
+      "hook": "Extreme close-up of the stick figure at a desk at night, face lit only by the monitor, sweat drops visible, a dark server rack pulsing red behind it, a terminal window with abstract glyph bars and one red error band in the foreground. Camera: static, locked-off, eye-level, 50 mm. Mood: cold panic, zero comedy.",
+      "pressure": "Medium-wide shot of the same stick figure at the desk inside a dark server room, four red server racks glowing behind, alert cards stacking in the air, a wall clock at a late hour, a disk-usage bar filling to the edge. Motion: shoulders rise, hands speed up on the keyboard. Camera: locked tripod with one slow 5 percent push-in.",
+      "dilemma": "Symmetric two-panel composition with the stick figure centred between them: terminal window A on the left, terminal window B on the right, both with abstract glyph bars. A thin red crack runs through panel A, a faint green edge on panel B. Camera: static wide, eye-level. Lighting: cold blue from A, warmer green edge from B. Mood: a decision on a knife edge.",
+      "climax": "Tight shot on the stick figure's hollow head with a hard red countdown glow, then one whip cut to the consequence: either a red cascade of empty shelves and a dead terminal, or a calm green terminal and a settled figure. Camera: locked-off, one cut, no orbit. Lighting: maximum contrast, deep black."
+    },
+    "option_block": "A terminal panel showing {label} as abstract glyph bars only, no readable characters, {tone} edge light, one status icon."
+  }
+}

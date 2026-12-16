@@ -1,0 +1,133 @@
+# Niche profile · Dev Horror A/B
+
+Programmer horror stories built on a single A/B technical dilemma: a production
+incident forces one binary choice, one option is a fatal trap, the other saves
+production.
+
+This is a **niche layer**, not a new visual style. It reuses an existing style's
+renderer (`visual.preferred_style`) and adds the parts a generic style does not
+own: a fixed four-beat narrative clock, a dilemma contract, narration hygiene
+rules and a dark art-direction block.
+
+## Format
+
+| Field | Value |
+|---|---|
+| Ratio | `9:16` vertical short |
+| Size | 720 × 1280, 30 fps |
+| Duration | 45–60 s (target 52 s) |
+| Language | **Spanish by default** (`es-ES`), `es-MX` and `en-US` available as overrides |
+| Docs and code | English, always |
+
+## Narrative clock
+
+Shares are fractions of the final runtime, so the same structure holds at 45 s
+and at 60 s. At 60 s the bands land exactly on `0–3 / 3–20 / 20–45 / 45–60`.
+
+| Beat | Share | Band at 60 s | Job |
+|---|---|---|---|
+| `hook` | 0–0.05 | 0–3 s | Name the disaster in one breath. No greeting, no context. |
+| `pressure` | 0.05–0.3333 | 3–20 s | Raise the cost: revenue, customers, alerts, the CTO. |
+| `dilemma` | 0.3333–0.75 | 20–45 s | Two plausible fixes. Both sound professional. One is a trap. |
+| `climax` | 0.75–1 | 45–60 s | 3-second countdown, the cost of the trap, the mechanism that saves. |
+
+Hard rule: the hook beat never exceeds 3 s of speech, and no single shot exceeds
+3 s (`visual.max_shot_s`). One sentence is one shot.
+
+## Dilemma contract
+
+- Exactly two options, labelled `A` and `B`, in that order for the whole video.
+- One `verdict: "trap"`, one `verdict: "save"`. The dilemma beat never says which.
+- Both options must be real commands or real config changes an engineer would
+  genuinely consider, and the trap must look cleaner or faster than the save.
+- The save is justified by a mechanism (`why_it_works`), never by authority.
+- The trap carries its `failure_mode`, revealed in the climax.
+
+## Narration
+
+Spanish, fast, tense, colloquial, second person (`tú`). Short declarative
+sentences, one idea each, at most 9 words per sentence and 14 per line.
+
+Non-negotiable:
+
+- **Commands never enter the voice track.** The voice says the intent
+  ("borrar el fichero"), the screen shows `rm -f payments.log`. Edge TTS mangles
+  flags and paths.
+- **Digits are written as words** so the TTS reads them correctly.
+- No interjections or onomatopoeia; a full stop is the pause.
+- No invented metrics, clients or incident numbers. If a figure is not
+  verifiable, cut it.
+- A speaker beat is one dilemma; never stack two incidents in one short.
+
+Voice defaults are per language in `profile.json → voice.by_lang`:
+`es-ES-AlvaroNeural` at `+8%` for peninsular Spanish, `es-MX-JorgeNeural` for
+neutral Latin American, `en-US-AndrewMultilingualNeural` for the English
+override.
+
+For a script that carries several English technical terms in one sentence, the
+`voice.multilingual_override` voice (`en-US-AndrewMultilingualNeural`)
+code-switches instead of reading them with Spanish phonetics. Pick it before
+synthesis and keep it for the whole short; never switch voices mid-video.
+
+## Visual direction
+
+Preferred style `B4` (dark survival thriller, native portrait, 3 s dwell gate),
+`B3` retro CRT as the zero-API fallback when no image tool is available.
+
+- Stickman: white single line, hollow circular head, two dot eyes, no mouth,
+  three sweat drops, exactly two arms and two legs.
+- Palette: near-black `#0B0D10`, alert red `#E23B3B`, amber `#F2A63B`, success
+  green `#3FE08A`, terminal `#05070A` / `#C9D1D9`.
+- Light: one hard monitor key, red rim from the racks, black falloff, no fill.
+- Camera: locked-off tripod, eye-level, 50 mm, one slow push-in per video. No
+  orbits.
+- Motifs: glowing red racks, terminal with abstract glyph bars and one red error
+  band, alert cards stacking, late wall clock, disk bar at the edge.
+- **Text is composited in post.** Letters, digits, commands and timers are
+  overlays; the image prompt lists readable text, letters, digits and logos as
+  exclusions.
+
+## Usage
+
+```bash
+cd skills/directing-stickman-videos
+
+# what profiles exist
+node scripts/niche-profile.mjs list
+
+# empty four-beat skeleton with word budgets and prompt blocks for a new topic
+node scripts/niche-profile.mjs scaffold --topic "100% disk full on prod payments server: rm vs truncate" --out /path/to/project
+
+# check a written script against the profile (exit 1 on error)
+node scripts/niche-profile.mjs validate profiles/dev-horror-ab/examples/disk-full-payments.json
+
+# expand into plan.json, script.tts.json and scenes.json (no provider is called)
+node scripts/niche-profile.mjs plan profiles/dev-horror-ab/examples/disk-full-payments.json --out /path/to/project/out
+```
+
+`plan` writes:
+
+- `plan.json` — per-beat timeline, per-shot timing, warnings.
+- `script.tts.json` — input for `scripts/edge-tts-narrate.mjs` (voice, rate, lines).
+- `scenes.json` — partial `project.json`-shaped shot list with the composed
+  visual prompt and overlays per shot.
+
+The planner is script-only: it never calls an image, video or TTS provider, so it
+runs on a machine with no keys and no network.
+
+## Files
+
+| Path | Role |
+|---|---|
+| `profile.json` | Single source of truth: format, beats, narration, voice, visual, dilemma, prompts |
+| `examples/disk-full-payments.json` | Worked example, validates clean |
+| `../../scripts/niche-profile.mjs` | CLI: `list`, `show`, `scaffold`, `validate`, `plan` |
+| `../../scripts/niche-profile-core.mjs` | Loader, validator and planner (imported by the CLI and the tests) |
+| `../../tests/niche-profile.test.mjs` | Contract tests for the profile and the planner |
+
+## Adding another niche
+
+Copy this directory, change `id`, the beat goals, the narration rules, the
+palette and the prompt blocks. Keep the `profile.json` shape and the planner
+picks it up with no code change — `list` reads every directory under `profiles/`
+that holds a `profile.json`.

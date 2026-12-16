@@ -31,6 +31,12 @@
 - **Model Engine (`A1–A10`)**: `A1` Classic Black & White · `A2` Modern Pop · `A3` Prehistoric Cave · `A4` Cozy Storytelling · `A5` Historical Cartoon · `A6` Amber Noir · `A7` 1930s Rubber Hose · `A8` Studio Ghibli Gouache · `A9` Voxel Sandbox · `A10` Paper Stop Motion
 - **Code Engine (`B1–B10`, local `ffmpeg` MP4 rendering)**: `B1` Minimal Line Art (Casually Explained style) · `B2` Colorful Hand-Drawn · `B3` Retro CRT TV (`$0` image API) · `B4` Survival Thriller · `B5` Avatar Presenter Explainer · `B6` Dynamic Meme Story (`9:16` native) · `B7` Pixel Theater (`$0` image API) · `B8` Greek Mythology · `B9` Stroke-by-Stroke Whiteboard (`$0` image API) · `B10` Slice of Life (dark or warm, no narration by default)
 
+## Niche Profiles
+
+Reusable format contracts layered on top of a style, so a channel keeps one narrative clock and one art direction without forking the renderer.
+
+- **`dev-horror-ab` — Programmer Horror Stories · A/B Technical Dilemmas** (`skills/directing-stickman-videos/profiles/dev-horror-ab/`): `9:16`, 45–60 s, Spanish narration by default (`es-ES`). Four-beat clock (hook `0–3 s`, pressure, dilemma, countdown climax), one trap vs one save option, commands shown on screen and never spoken. Reuses the `B4` renderer. Planned and validated by `scripts/niche-profile.mjs` (`list`, `show`, `scaffold`, `validate`, `plan`) — script-only, no provider key required.
+
 ## Security, Privacy & Execution Boundaries
 
 - **Zero telemetry**: Runs locally in your coding agent workspace using standard Python 3, Node.js, and `ffmpeg`.

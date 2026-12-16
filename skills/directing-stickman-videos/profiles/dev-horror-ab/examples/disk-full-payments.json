@@ -1,0 +1,72 @@
+{
+  "profile": "dev-horror-ab",
+  "lang": "es-ES",
+  "topic": "100% disk full on prod payments server: rm vs truncate",
+  "facts": [],
+  "beats": {
+    "hook": {
+      "narration": [
+        "Disco al cien por cien.",
+        "Pagos, caídos."
+      ],
+      "visual": "Extreme close-up: stick figure at the desk, monitor glow, red error band, sweat drops."
+    },
+    "pressure": {
+      "narration": [
+        "El servidor de pagos deja de escribir.",
+        "Los cobros se encolan.",
+        "Las alertas empiezan a sonar una detrás de otra.",
+        "El CTO escribe en el canal general.",
+        "Cada minuto caído son clientes que no vuelven.",
+        "Nadie sabe qué está llenando el disco.",
+        "Y el reloj no perdona."
+      ],
+      "visual": "Medium-wide: dark server room, four red racks, alert cards stacking, disk bar at the edge."
+    },
+    "dilemma": {
+      "narration": [
+        "Tienes dos comandos delante. Solo uno te salva.",
+        "Opción A: borrar el fichero de golpe.",
+        "Suena limpio. Libera el disco al instante.",
+        "Pero el proceso sigue escribiendo en ese mismo fichero.",
+        "El espacio no vuelve. Y el fichero pierde su nombre.",
+        "Opción B: vaciar el fichero sin borrarlo.",
+        "El proceso sigue vivo, el descriptor sigue abierto.",
+        "El espacio se libera de verdad.",
+        "Los pagos vuelven a entrar."
+      ],
+      "visual": "Symmetric two-panel: terminal A with a red crack, terminal B with a green edge, figure centred.",
+      "options": [
+        {
+          "label": "A",
+          "command": "rm -f payments.log",
+          "verdict": "trap",
+          "appeal": "parece lo más limpio: borras el fichero y el directorio queda ordenado",
+          "failure_mode": "el proceso mantiene el descriptor abierto; el espacio no se libera y el log se pierde para siempre"
+        },
+        {
+          "label": "B",
+          "command": "truncate -s 0 payments.log",
+          "verdict": "save",
+          "appeal": "parece un truco sucio que deja el fichero ahí ocupando sitio",
+          "why_it_works": "mismo inodo y mismo descriptor abierto: el proceso sigue escribiendo en el hueco y el espacio vuelve al sistema"
+        }
+      ]
+    },
+    "climax": {
+      "narration": [
+        {"text": "Tres.", "hold_s": 1},
+        {"text": "Dos.", "hold_s": 1},
+        {"text": "Uno.", "hold_s": 1},
+        "Con la opción A pierdes el fichero.",
+        "Y el disco sigue lleno.",
+        "Con la opción B, el proceso ni se entera.",
+        "Elige siempre el que respeta el descriptor abierto."
+      ],
+      "visual": "Tight on the hollow head with red countdown glow, one whip cut to the consequence.",
+      "countdown": {"from": 3},
+      "consequence": "Con la opción A el disco sigue al cien por cien, el log desaparece y el incidente se alarga.",
+      "why_right": "La opción B trunca el inodo abierto: el proceso sigue escribiendo y el espacio se libera sin reiniciar nada."
+    }
+  }
+}
