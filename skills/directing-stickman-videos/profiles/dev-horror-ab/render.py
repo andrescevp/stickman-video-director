@@ -201,9 +201,12 @@ def diskbar(d, pct, y=1090):
         rr(d, [x0 + 4, y + 4, x0 + 4 + fill_w, y + 30], 4, fill=col)
 
 
+CAP_TOP = int(H * 0.63)  # captions live at 63% of the height: the bottom 25% is platform UI
+
+
 def caption(d, text):
     f = font("ArchivoBlack.ttf", 40)
-    y = H - 186
+    y = CAP_TOP
     lines, cur = [], ""
     for word in text.split():
         probe = (cur + " " + word).strip()
@@ -232,9 +235,10 @@ def command_card(d, label, command, verdict):
 def countdown(d, digit, t, grow=0.0):
     """Countdown tick. `grow` (0..1) lets a B4 state build across the shot."""
     pulse = (1.0 + 0.12 * math.sin(t * 12)) * (1.0 + 0.30 * grow)
-    r = 190 * (1.0 + 0.14 * grow)
-    d.ellipse([W / 2 - r, 660 - r, W / 2 + r, 660 + r], outline=RED, width=8 + int(6 * grow))
-    d.text((W / 2, 660), digit, font=font("Anton.ttf", int(300 * pulse)), fill=RED, anchor="mm")
+    r = 180 * (1.0 + 0.14 * grow)
+    cy = 620
+    d.ellipse([W / 2 - r, cy - r, W / 2 + r, cy + r], outline=RED, width=8 + int(6 * grow))
+    d.text((W / 2, cy), digit, font=font("Anton.ttf", int(290 * pulse)), fill=RED, anchor="mm")
 
 
 def vignette(img):
@@ -276,28 +280,29 @@ def draw_shot(img, shot, t, span, plates):
 
     if beat == "hook":
         window(d)
-        terminal(d, (80, 300, W - 80, 640), RED, crack=True, rows=6, seed=2)
-        hooded_figure(d, W / 2, 1010, 1.45, arm=0.35, melt=melt)
+        terminal(d, (80, 240, W - 80, 600), RED, crack=True, rows=6, seed=2)
         alerts(d, 1, t)
+        hooded_figure(d, W / 2, 1240, 1.35, arm=0.35, melt=melt)
     elif beat == "pressure":
         window(d)
-        racks(d, t, count=4, y=610, height=290)
+        racks(d, t, count=4, y=520, height=240)
         alerts(d, 2 + int(prog * 2), t)
-        hooded_figure(d, 250, 1040, 1.0, arm=0.65, melt=melt)
-        diskbar(d, 0.92 + 0.08 * prog, y=985)
+        # props first, figure last: no UI bar ever crosses the character
+        diskbar(d, 0.92 + 0.08 * prog, y=760)
+        hooded_figure(d, 250, 1240, 1.0, arm=0.65, melt=melt)
     elif beat == "dilemma":
         window(d)
         # Neutral on purpose: both options carry the same pale frame, no red, no
         # green, no crack. The picture must not tell the viewer which one is wrong.
         a_focus = overlay.get("label") == "A"
         b_focus = overlay.get("label") == "B"
-        terminal(d, (50, 300, 330, 620), INK, crack=False, rows=5, seed=5, label="A")
-        terminal(d, (390, 300, W - 50, 620), INK, crack=False, rows=5, seed=9, label="B")
-        hooded_figure(d, W / 2, 1000, 0.92, arm=0.2, melt=melt)
+        terminal(d, (50, 260, 330, 640), INK, crack=False, rows=5, seed=5, label="A")
+        terminal(d, (390, 260, W - 50, 640), INK, crack=False, rows=5, seed=9, label="B")
+        hooded_figure(d, W / 2, 1240, 0.95, arm=0.2, melt=melt)
         if a_focus:
-            d.rectangle([50, 300, 330, 620], outline=AMBER, width=6)
+            d.rectangle([50, 260, 330, 640], outline=AMBER, width=6)
         if b_focus:
-            d.rectangle([390, 300, W - 50, 620], outline=AMBER, width=6)
+            d.rectangle([390, 260, W - 50, 640], outline=AMBER, width=6)
     elif beat == "countdown":
         window(d)
         racks(d, t, count=4, y=900, height=150)
@@ -305,16 +310,17 @@ def draw_shot(img, shot, t, span, plates):
             countdown(d, overlay["digit"], t)
         else:
             # the line that sets the clock, before the first tick
-            hooded_figure(d, W / 2, 1010, 1.2, arm=0.5, melt=1.0)
+            hooded_figure(d, W / 2, 1240, 1.2, arm=0.5, melt=1.0)
     else:  # reveal: the only beat allowed to use red and green
         window(d)
-        if True:
-            good = "B" in (shot.get("caption") or "")
-            tint = Image.new("RGB", (W, H), (10, 34, 26) if good else (40, 12, 12))
-            img.paste(Image.blend(img, tint, 0.5), (0, 0))
-            d = ImageDraw.Draw(img)
-            terminal(d, (80, 300, W - 80, 560), GREEN if good else RED, crack=not good, rows=4, seed=11)
-            hooded_figure(d, W / 2, 1010, 1.25, arm=0.1, melt=0.15 if good else 1.0)
+        # The planner stamps the state and keeps it sticky: once the win starts,
+        # every later line, closing question included, stays green.
+        good = shot.get("color_state") == "reveal_win"
+        tint = Image.new("RGB", (W, H), (10, 34, 26) if good else (40, 12, 12))
+        img.paste(Image.blend(img, tint, 0.5), (0, 0))
+        d = ImageDraw.Draw(img)
+        terminal(d, (80, 240, W - 80, 560), GREEN if good else RED, crack=not good, rows=4, seed=11)
+        hooded_figure(d, W / 2, 1240, 1.15, arm=0.1, melt=0.15 if good else 1.0)
 
     if overlay.get("kind") == "command":
         neutral = beat in ("dilemma", "countdown")

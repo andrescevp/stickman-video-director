@@ -142,21 +142,32 @@ export function plan(script, profile) {
   }
 
   // Attach the visual prompt block and overlays per shot.
+  let activeOption = null;
+  let revealState = 'reveal_fail';
   const TICK = {tres: '3', dos: '2', uno: '1', three: '3', two: '2', one: '1'};
   for (const shot of shots) {
     const block = profile.prompts.beat_blocks[shot.beat];
     shot.prompt = [profile.prompts.style_block, block, `Shot length: ${shot.duration}s.`].join(' ');
+    // Sticky command card: once an option is named it stays on screen for the
+    // whole explanation, not only for the sentence that introduces it.
     if (shot.beat === 'dilemma' && beats.dilemma.options) {
-      const option = beats.dilemma.options.find(o => shot.text.includes(`${o.label}:`));
-      if (option) shot.overlay = {kind: 'command', label: option.label, command: option.command, verdict: option.verdict};
+      const named = beats.dilemma.options.find(o => shot.text.includes(`${o.label}:`));
+      if (named) activeOption = named;
+      if (activeOption) shot.overlay = {kind: 'command', label: activeOption.label, command: activeOption.command, verdict: activeOption.verdict};
     }
     if (shot.beat === 'countdown') {
       const tick = TICK[shot.text.trim().replace(/\.$/, '').toLowerCase()];
       if (tick) shot.overlay = {kind: 'countdown', digit: tick};
     }
-    // Colour state: neutral until the reveal, so the picture cannot spoil the choice.
-    shot.color_state = shot.beat === 'reveal' ? 'reveal'
-      : ['dilemma', 'countdown'].includes(shot.beat) ? 'neutral' : 'alert';
+    // Sticky state machine: neutral until the reveal, and once the reveal reaches
+    // the winning option it never falls back to the failure.
+    if (shot.beat === 'reveal') {
+      const save = (beats.dilemma.options || []).find(o => o.verdict === 'save');
+      if (save && shot.text.includes(`${save.label}:`)) revealState = 'reveal_win';
+      shot.color_state = revealState;
+    } else {
+      shot.color_state = ['dilemma', 'countdown'].includes(shot.beat) ? 'neutral' : 'alert';
+    }
   }
 
   const lang = script.lang || profile.language.default;
@@ -224,6 +235,19 @@ export function plan(script, profile) {
     const hit = (profile.narration.spoiler_words || []).find(w => new RegExp(`\\b${w}\\b`, 'i').test(shot.text));
     if (hit) errors.push(`Beat "${shot.beat}" spoils the dilemma with "${hit}": "${shot.text}"`);
   }
+
+  // Pre-render QA checklist.
+  let won = false;
+  for (const shot of shots.filter(s => s.beat === 'reveal')) {
+    if (shot.color_state === 'reveal_win') won = true;
+    else if (won) errors.push(`Reveal falls back to the failure state after the win on "${shot.text}"`);
+  }
+  for (const option of (beats.dilemma.options || [])) {
+    const held = shots.filter(s => s.overlay && s.overlay.kind === 'command' && s.overlay.label === option.label).length;
+    if (held < 2) errors.push(`Option ${option.label} keeps its command card on ${held} shot(s); it must hold for the whole explanation`);
+  }
+  const band = profile.visual.safe_area?.caption_band || [];
+  if (!(band[0] >= 0.6 && band[1] <= 0.75)) errors.push('visual.safe_area.caption_band must sit between 0.60 and 0.75 of the height');
 
   if (script.profile && script.profile !== profile.id) errors.push(`Script targets profile "${script.profile}", not "${profile.id}"`);
 

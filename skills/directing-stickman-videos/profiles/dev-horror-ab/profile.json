@@ -82,9 +82,9 @@
     "wps": {
       "min": 2.0,
       "max": 2.5,
-      "planning": 2.25
+      "planning": 2.3
     },
-    "wps_source": "measured with edge-tts es-ES-AlvaroNeural at +18%: a 127-word script rendered 56.9 s of real audio including sentence pauses = 2.23 words/s. Re-measure before trusting it for another voice or rate.",
+    "wps_source": "measured with edge-tts es-ES-AlvaroNeural at +15%: 107 words rendered 52.0 s of real audio including sentence pauses = 2.06 words/s. Re-measure before trusting it for another voice or rate.",
     "rules": [
       "Short declarative sentences. One idea per sentence. No subordinate clauses stacked.",
       "Never speak a shell command: the voice track says the intent, the screen shows the command.",
@@ -134,7 +134,7 @@
     "by_lang": {
       "es-ES": {
         "name": "es-ES-AlvaroNeural",
-        "rate": "+18%",
+        "rate": "+15%",
         "delivery": "tense male narrator, peninsular Spanish, no theatre"
       },
       "es-MX": {
@@ -206,7 +206,36 @@
     ],
     "text_policy": "Letters, digits, commands and timers are composited in post as overlays; never generated inside the image.",
     "figure": "hooded pullover in mustard #C89B3C with sharp angular folds, hood up over a pale featureless mask #D9D9D9, two hollow black sockets and a small mouth slit, the chin melting into viscous drips whose length rises with the tension of the beat",
-    "color_policy": "hook and pressure may run red because they show the disaster, not the options. The dilemma and the countdown are neutral: both options carry the same white frame and the same accent. Red and green appear only in the reveal, after the last tick."
+    "color_policy": "hook and pressure may run red because they show the disaster, not the options. The dilemma and the countdown are neutral: both options carry the same white frame and the same accent. Red and green appear only in the reveal, after the last tick.",
+    "safe_area": {
+      "caption_band": [
+        0.63,
+        0.72
+      ],
+      "note": "Captions live between 63% and 72% of the height: the bottom 25% is covered by the Shorts, Reels and TikTok UI.",
+      "z_order": [
+        "plates",
+        "window",
+        "props (racks, alerts, disk bar)",
+        "figure",
+        "command card",
+        "caption"
+      ],
+      "rule": "A UI bar never crosses the figure: props are drawn before the figure, overlays after it."
+    },
+    "state_machine": {
+      "alert": [
+        "hook",
+        "pressure"
+      ],
+      "neutral": [
+        "dilemma",
+        "countdown"
+      ],
+      "reveal_fail": "reveal lines about the trap",
+      "reveal_win": "every reveal line from the first win onwards, including the closing question",
+      "rule": "Once the reveal reaches win it never returns to fail; the closing line stays in the winning state."
+    }
   },
   "dilemma": {
     "options": 2,
@@ -261,5 +290,39 @@
       "No invented clients, salaries, incident numbers or quotes.",
       "One dilemma per short; the last line asks for the comment."
     ]
+  },
+  "audio": {
+    "bed": {
+      "path": "sound/ambience.wav",
+      "gain_db": -22,
+      "note": "dark room tone under every beat"
+    },
+    "sfx": [
+      {
+        "beat": "pressure",
+        "kind": "alert",
+        "at": "first_shot",
+        "gain": 0.1
+      },
+      {
+        "beat": "dilemma",
+        "kind": "option_a",
+        "at": "first_shot",
+        "gain": 0.09
+      },
+      {
+        "beat": "dilemma",
+        "kind": "option_b",
+        "at": "option_b_shot",
+        "gain": 0.09
+      },
+      {
+        "beat": "countdown",
+        "kind": "beep",
+        "at": "each_tick",
+        "gain": 0.12
+      }
+    ],
+    "rule": "A silent gap between short sentences reads as a dropped take; the bed and the cues carry the tension instead of the narrator."
   }
 }

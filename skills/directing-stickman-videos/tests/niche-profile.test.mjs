@@ -72,7 +72,9 @@ test('the worked example validates inside 45-60 s with the countdown and both ve
   assert.equal(result.shots.filter(s => s.overlay && s.overlay.kind === 'countdown').length, 3);
   assert.deepEqual(result.shots.filter(s => s.overlay && s.overlay.kind === 'countdown').map(s => s.overlay.digit), ['3', '2', '1']);
   const commands = result.shots.filter(s => s.overlay && s.overlay.kind === 'command').map(s => s.overlay);
-  assert.deepEqual(commands.map(c => c.verdict), ['trap', 'save']);
+  assert.deepEqual([...new Set(commands.map(c => c.verdict))], ['trap', 'save'], 'both verdicts appear');
+  assert.ok(commands.filter(c => c.verdict === 'trap').length >= 2, 'the trap card holds for its whole explanation');
+  assert.ok(commands.filter(c => c.verdict === 'save').length >= 2, 'the save card holds for its whole explanation');
   assert.ok(commands.every(c => c.command && c.label));
   assert.equal(result.tts.voice, 'es-ES-AlvaroNeural');
   assert.equal(result.tts.lines.length, result.shots.length);
