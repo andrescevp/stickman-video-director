@@ -6,32 +6,34 @@
   "beats": {
     "hook": {
       "narration": [
-        "Disco al cien por cien.",
+        "Disco lleno en producción.",
         "Pagos, caídos."
       ],
       "visual": "Extreme close-up: stick figure at the desk, monitor glow, red error band, sweat drops."
     },
     "pressure": {
       "narration": [
-        "El servidor de pagos deja de escribir.",
+        "El servidor de pagos no escribe.",
         "Los cobros se encolan.",
-        "Las alertas empiezan a sonar una detrás de otra.",
-        "El CTO escribe en el canal general.",
-        "Cada minuto caído son clientes que no vuelven.",
-        "Nadie sabe qué está llenando el disco.",
+        "Las alertas suenan una tras otra.",
+        "El CTO pregunta en el canal.",
+        "Cada minuto caído pierde clientes.",
         "Y el reloj no perdona."
       ],
       "visual": "Medium-wide: dark server room, four red racks, alert cards stacking, disk bar at the edge."
     },
     "dilemma": {
       "narration": [
-        "Tienes dos comandos delante. Solo uno te salva.",
-        "Opción A: borrar el fichero de golpe.",
-        "Suena limpio. Libera el disco al instante.",
-        "Pero el proceso sigue escribiendo en ese mismo fichero.",
-        "El espacio no vuelve. Y el fichero pierde su nombre.",
-        "Opción B: vaciar el fichero sin borrarlo.",
-        "El proceso sigue vivo, el descriptor sigue abierto.",
+        "Tienes dos comandos delante.",
+        "Solo uno te salva.",
+        "Opción A: borrar el fichero.",
+        "Suena limpio y rápido.",
+        "Pero el proceso sigue escribiendo.",
+        "El espacio no vuelve.",
+        "Y el fichero pierde su nombre.",
+        "Opción B: vaciar el fichero.",
+        "El descriptor sigue abierto.",
+        "El proceso no se entera.",
         "El espacio se libera de verdad.",
         "Los pagos vuelven a entrar."
       ],
@@ -55,16 +57,27 @@
     },
     "climax": {
       "narration": [
-        {"text": "Tres.", "hold_s": 1},
-        {"text": "Dos.", "hold_s": 1},
-        {"text": "Uno.", "hold_s": 1},
-        "Con la opción A pierdes el fichero.",
+        {
+          "text": "Tres.",
+          "hold_s": 1
+        },
+        {
+          "text": "Dos.",
+          "hold_s": 1
+        },
+        {
+          "text": "Uno.",
+          "hold_s": 1
+        },
+        "Opción A: pierdes el fichero.",
         "Y el disco sigue lleno.",
-        "Con la opción B, el proceso ni se entera.",
-        "Elige siempre el que respeta el descriptor abierto."
+        "Opción B: el proceso aguanta.",
+        "Respeta siempre el descriptor abierto."
       ],
       "visual": "Tight on the hollow head with red countdown glow, one whip cut to the consequence.",
-      "countdown": {"from": 3},
+      "countdown": {
+        "from": 3
+      },
       "consequence": "Con la opción A el disco sigue al cien por cien, el log desaparece y el incidente se alarga.",
       "why_right": "La opción B trunca el inodo abierto: el proceso sigue escribiendo y el espacio se libera sin reiniciar nada."
     }

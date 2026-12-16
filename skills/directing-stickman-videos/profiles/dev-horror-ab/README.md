@@ -46,7 +46,14 @@ Hard rule: the hook beat never exceeds 3 s of speech, and no single shot exceeds
 ## Narration
 
 Spanish, fast, tense, colloquial, second person (`tú`). Short declarative
-sentences, one idea each, at most 9 words per sentence and 14 per line.
+sentences, one idea each, at most 7 words per sentence and 12 per line.
+
+Timing is calibrated against real audio, not guessed: `es-ES-AlvaroNeural` at
+`+18%` delivers **2.23 words per second** including sentence pauses (a 127-word
+script rendered 56.9 s). The planner uses 2.25 w/s, so a script that validates at
+45–60 s lands inside 45–60 s of real narration. The 7-word sentence cap exists
+because 7 ÷ 2.25 ≈ 3.1 s: one sentence is one shot, and no shot may exceed 3 s.
+Re-measure before trusting these numbers with another voice or rate.
 
 Non-negotiable:
 
@@ -114,6 +121,33 @@ node scripts/niche-profile.mjs plan profiles/dev-horror-ab/examples/disk-full-pa
 
 The planner is script-only: it never calls an image, video or TTS provider, so it
 runs on a machine with no keys and no network.
+
+## Sample render
+
+`render.py` turns a plan into a watchable 9:16 MP4: Flow-generated beat plates
+when they exist, a code-drawn stick figure and props, command and countdown
+overlays, word-aligned captions and the real narration track.
+
+```bash
+# 1. narration + real shot bounds (repo TTS, Spanish voice from the profile)
+node scripts/edge-tts-narrate.mjs <project>/out/script.tts.json <project>
+
+# 2. optional: Flow plates, one per beat, 9:16 — <project>/plates/{hook,pressure,dilemma,climax}.png
+#    Without them the renderer draws its own dark plates.
+
+# 3. composite
+python3 profiles/dev-horror-ab/render.py \
+  --plan <project>/out/plan.json \
+  --timings <project>/timings.json \
+  --audio <project>/narration.m4a \
+  --plates <project>/plates \
+  --out <project>/dev-horror.mp4
+```
+
+It is a **preview renderer for the profile**, not an approved B4/B3 production:
+it does not run those styles' review ledgers or acceptance gates, and it does not
+replace them for publishing. Cut placement comes from `timings.json`, so the edit
+follows the actual voice rather than an estimate.
 
 ## Files
 

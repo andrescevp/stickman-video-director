@@ -4,57 +4,78 @@
   "title": "Programmer Horror Stories · A/B Technical Dilemmas",
   "summary": "9:16 short where a production incident forces a binary technical choice: one option is a fatal trap, the other saves production. Dark stickman aesthetic, tense fast narration.",
   "docs_language": "en",
-
   "language": {
     "default": "es-ES",
-    "allowed": ["es-ES", "es-MX", "en-US"],
+    "allowed": [
+      "es-ES",
+      "es-MX",
+      "en-US"
+    ],
     "note": "Script and narration language is configurable; all code, comments and docs stay in English."
   },
-
   "format": {
     "ratio": "9:16",
     "width": 720,
     "height": 1280,
     "fps": 30,
-    "duration_s": {"min": 45, "max": 60, "target": 52}
+    "duration_s": {
+      "min": 45,
+      "max": 60,
+      "target": 52
+    }
   },
-
   "timeline": {
     "beats": [
       {
         "id": "hook",
         "label": "Instant production nightmare",
-        "share": [0, 0.05],
+        "share": [
+          0,
+          0.05
+        ],
         "hard_max_s": 3,
         "goal": "Name the disaster in one breath. No setup, no context, no greeting."
       },
       {
         "id": "pressure",
         "label": "Escalating stakes",
-        "share": [0.05, 0.3333],
+        "share": [
+          0.05,
+          0.3333
+        ],
         "goal": "Revenue, customers, alerts, the CTO. Every line raises the cost of being wrong."
       },
       {
         "id": "dilemma",
         "label": "Dilemma A vs B",
-        "share": [0.3333, 0.75],
+        "share": [
+          0.3333,
+          0.75
+        ],
         "goal": "Two plausible fixes. Both sound professional. Exactly one is a trap."
       },
       {
         "id": "climax",
         "label": "Countdown and brutal reveal",
-        "share": [0.75, 1],
+        "share": [
+          0.75,
+          1
+        ],
         "goal": "Three-second countdown, the consequence of the wrong choice, then why the right one works."
       }
     ]
   },
-
   "narration": {
     "tone": "fast, tense, punchy, direct, colloquial",
-    "max_words_per_line": 14,
-    "max_words_per_sentence": 9,
+    "max_words_per_line": 12,
+    "max_words_per_sentence": 6,
     "min_words_per_line": 2,
-    "wps": {"min": 2.3, "max": 3.5, "planning": 3.0},
+    "wps": {
+      "min": 2.0,
+      "max": 2.5,
+      "planning": 2.25
+    },
+    "wps_source": "measured with edge-tts es-ES-AlvaroNeural at +18%: a 127-word script rendered 56.9 s of real audio including sentence pauses = 2.23 words/s. Re-measure before trusting it for another voice or rate.",
     "rules": [
       "Short declarative sentences. One idea per sentence. No subordinate clauses stacked.",
       "Never speak a shell command: the voice track says the intent, the screen shows the command.",
@@ -65,14 +86,25 @@
       "The dilemma is stated as two options with a label, never as a paragraph."
     ]
   },
-
   "voice": {
     "lead_sec": 0.2,
     "tail_sec": 0.35,
     "by_lang": {
-      "es-ES": {"name": "es-ES-AlvaroNeural", "rate": "+8%", "delivery": "tense male narrator, peninsular Spanish, no theatre"},
-      "es-MX": {"name": "es-MX-JorgeNeural", "rate": "+8%", "delivery": "tense male narrator, neutral Latin American Spanish, no theatre"},
-      "en-US": {"name": "en-US-AndrewMultilingualNeural", "rate": "+10%", "delivery": "tense male narrator, General American, no theatre"}
+      "es-ES": {
+        "name": "es-ES-AlvaroNeural",
+        "rate": "+18%",
+        "delivery": "tense male narrator, peninsular Spanish, no theatre"
+      },
+      "es-MX": {
+        "name": "es-MX-JorgeNeural",
+        "rate": "+8%",
+        "delivery": "tense male narrator, neutral Latin American Spanish, no theatre"
+      },
+      "en-US": {
+        "name": "en-US-AndrewMultilingualNeural",
+        "rate": "+10%",
+        "delivery": "tense male narrator, General American, no theatre"
+      }
     },
     "multilingual_override": {
       "name": "en-US-AndrewMultilingualNeural",
@@ -80,7 +112,6 @@
       "note": "Keep the frozen voice for the whole video; never switch mid-short."
     }
   },
-
   "visual": {
     "preferred_style": "B4",
     "portrait_native": true,
@@ -104,7 +135,13 @@
       "wall clock at a late hour",
       "disk-usage bar filling to the edge"
     ],
-    "camera": ["locked-off tripod", "eye-level", "50 mm", "one slow 5 percent push-in", "no orbit, no arc"],
+    "camera": [
+      "locked-off tripod",
+      "eye-level",
+      "50 mm",
+      "one slow 5 percent push-in",
+      "no orbit, no arc"
+    ],
     "exclusions": [
       "readable text",
       "letters",
@@ -121,10 +158,12 @@
     ],
     "text_policy": "Letters, digits, commands and timers are composited in post as overlays; never generated inside the image."
   },
-
   "dilemma": {
     "options": 2,
-    "verdicts": ["trap", "save"],
+    "verdicts": [
+      "trap",
+      "save"
+    ],
     "rules": [
       "Both options must be real commands or real config changes a working engineer would consider.",
       "The trap must look cleaner or faster than the save.",
@@ -133,16 +172,17 @@
       "The trap is revealed in the climax; the dilemma itself never states which one is wrong."
     ]
   },
-
-  "countdown": {"from": 3, "step": 1, "seconds": 3},
-
+  "countdown": {
+    "from": 3,
+    "step": 1,
+    "seconds": 3
+  },
   "guardrails": {
     "commands_on_screen_only": true,
     "digits_as_words": true,
     "no_invented_metrics": true,
     "single_dilemma_per_video": true
   },
-
   "prompts": {
     "style_block": "Two-dimensional stickman animation, dark production-room aesthetic. A white single-line stick figure with a hollow circular head, two dot eyes, no mouth and three sweat drops, exactly two arms and two legs visible. Palette: near-black background #0B0D10, alert red #E23B3B, warning amber #F2A63B, success green #3FE08A, terminal #05070A with #C9D1D9 glyphs. Single hard monitor key light, red rim light from server racks, deep black falloff, high contrast, no fill light. Readable text, letters, digits, logos, watermark, photorealistic faces, extra limbs, 3D render.",
     "beat_blocks": {

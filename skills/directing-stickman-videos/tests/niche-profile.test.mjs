@@ -36,6 +36,17 @@ test('the narrative clock reproduces the 0-3 / 3-20 / 20-45 / 45-60 brief at 60 
   assert.equal(profile.countdown.from, 3);
 });
 
+test('word limits stay inside the measured speaking rate and the 3 s shot gate', () => {
+  const profile = loadProfile(PROFILE);
+  const wps = profile.narration.wps;
+  assert.ok(wps.planning >= wps.min && wps.planning <= wps.max, 'planning rate must sit inside the measured band');
+  assert.ok(profile.narration.wps_source.includes('measured'), 'the planning rate must record how it was measured');
+  const longestShot = profile.narration.max_words_per_sentence / wps.planning;
+  assert.ok(longestShot <= profile.visual.max_shot_s, `a ${profile.narration.max_words_per_sentence}-word sentence would run ${longestShot.toFixed(2)}s, over the ${profile.visual.max_shot_s}s shot gate`);
+  const longestLine = profile.narration.max_words_per_line / wps.planning;
+  assert.ok(longestLine <= profile.format.duration_s.max / 4, 'a line must fit a quarter of the runtime');
+});
+
 test('voice, palette and prompt blocks are complete for every allowed language', () => {
   const profile = loadProfile(PROFILE);
   for (const lang of profile.language.allowed) {
