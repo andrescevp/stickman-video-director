@@ -1,0 +1,58 @@
+{
+  "id": "F_BBAAA",
+  "series": "El Ransomware del Viernes",
+  "level": 6,
+  "route": "BBAAA",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "GAME_OVER",
+  "options": {
+    "A": "—",
+    "B": "—"
+  },
+  "beats": [
+    {
+      "kind": "reveal",
+      "pose": "thumbsup",
+      "text": "Tu respuesta fue impecable en cada decisión.",
+      "caption": [
+        "Tu respuesta fue impecable",
+        "en cada decisión."
+      ],
+      "screen": [
+        "GAME_OVER"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Caíste en la trampa final.",
+      "caption": [
+        "Caíste en la trampa",
+        "final."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Pagaste a un atacante.",
+      "caption": [
+        "Pagaste a un atacante."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "No tenía tus datos.",
+      "caption": [
+        "No tenía tus datos."
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "first sentence has 22 words"
+  ]
+}

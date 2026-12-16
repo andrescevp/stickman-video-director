@@ -1,0 +1,52 @@
+{
+  "id": "F_BABBA",
+  "series": "El Ransomware del Viernes",
+  "level": 6,
+  "route": "BABBA",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "FINAL_SUPERVIVENCIA",
+  "options": {
+    "A": "—",
+    "B": "—"
+  },
+  "beats": [
+    {
+      "kind": "reveal",
+      "pose": "thumbsup",
+      "text": "Esos veinte minutos montando copias inmutables fueron oro.",
+      "caption": [
+        "Esos veinte minutos montando",
+        "copias inmutables fueron oro."
+      ],
+      "screen": [
+        "FINAL_SUPERVIVENCIA"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Abriste protegido, con los datos íntegros.",
+      "caption": [
+        "Abriste protegido, con los",
+        "datos íntegros."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "No volviste a vivir esta pesadilla.",
+      "caption": [
+        "No volviste a vivir",
+        "esta pesadilla."
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "dos frases de más de nueve palabras",
+    "el presente final suena a nuevo dilema en vez de a veredicto"
+  ]
+}

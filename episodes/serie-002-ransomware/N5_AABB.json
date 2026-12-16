@@ -1,0 +1,142 @@
+{
+  "id": "N5_AABB",
+  "series": "El Ransomware del Viernes",
+  "level": 5,
+  "route": "AABB",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "BACKUP BASE OK",
+  "options": {
+    "A": "Dejar sesiones abiertas para no molestar",
+    "B": "Invalidar todos los tokens y contraseñas"
+  },
+  "beats": [
+    {
+      "kind": "hook",
+      "pose": "panic",
+      "text": "El bacap base funciona.",
+      "caption": [
+        "El bacap base funciona."
+      ],
+      "screen": [
+        "BACKUP BASE OK"
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "shock",
+      "text": "La tienda vuelve a vender.",
+      "caption": [
+        "La tienda vuelve a",
+        "vender."
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "thinking",
+      "text": "Perdiste los últimos pedidos.",
+      "caption": [
+        "Perdiste los últimos pedidos."
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "panic",
+      "text": "Ahora toca reabrir el acceso a usuarios.",
+      "caption": [
+        "Ahora toca reabrir el",
+        "acceso a usuarios."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción A. dejas las sesiones abiertas.",
+      "caption": [
+        "Opción A. dejas las",
+        "sesiones abiertas."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Nadie tiene que volver a entrar hoy.",
+      "caption": [
+        "Nadie tiene que volver",
+        "a entrar hoy."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción B. cierras todas las sesiones.",
+      "caption": [
+        "Opción B. cierras todas",
+        "las sesiones."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Todos vuelven a entrar.",
+      "caption": [
+        "Todos vuelven a entrar."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Fuerzas el cambio de contraseñas al instante.",
+      "caption": [
+        "Fuerzas el cambio de",
+        "contraseñas al instante."
+      ]
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Tres.",
+      "caption": [
+        "Tres."
+      ],
+      "count": 3,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Dos.",
+      "caption": [
+        "Dos."
+      ],
+      "count": 2,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Uno.",
+      "caption": [
+        "Uno."
+      ],
+      "count": 1,
+      "bob": 1
+    },
+    {
+      "kind": "vote",
+      "pose": "thumbsup",
+      "text": "¿A o B?",
+      "caption": [
+        "¿A o B?"
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "frases de más de 9 palabras",
+    "la opción A usa 'para no provocar más quejas', que es un sesgo",
+    "la opción B es demasiado larga"
+  ]
+}

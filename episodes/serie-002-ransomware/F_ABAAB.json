@@ -1,0 +1,68 @@
+{
+  "id": "F_ABAAB",
+  "series": "El Ransomware del Viernes",
+  "level": 6,
+  "route": "ABAAB",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "FINAL_SUPERVIVENCIA",
+  "options": {
+    "A": "—",
+    "B": "—"
+  },
+  "beats": [
+    {
+      "kind": "reveal",
+      "pose": "thumbsup",
+      "text": "No pagaste.",
+      "caption": [
+        "No pagaste."
+      ],
+      "screen": [
+        "FINAL_SUPERVIVENCIA"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Auditaste el tráfico.",
+      "caption": [
+        "Auditaste el tráfico."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Confirmaste que no hubo fuga masiva.",
+      "caption": [
+        "Confirmaste que no hubo",
+        "fuga masiva."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Recuperaste veinte minutos de pedidos.",
+      "caption": [
+        "Recuperaste veinte minutos de",
+        "pedidos."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Cerraste el viernes como un héroe.",
+      "caption": [
+        "Cerraste el viernes como",
+        "un héroe."
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "frases de más de 9 palabras",
+    "exfiltración es poco natural para TTS"
+  ]
+}

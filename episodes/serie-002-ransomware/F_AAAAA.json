@@ -1,0 +1,70 @@
+{
+  "id": "F_AAAAA",
+  "series": "El Ransomware del Viernes",
+  "level": 6,
+  "route": "AAAAA",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "GAME_OVER",
+  "options": {
+    "A": "—",
+    "B": "—"
+  },
+  "beats": [
+    {
+      "kind": "reveal",
+      "pose": "thumbsup",
+      "text": "Elegiste pagar tras perder la base de datos.",
+      "caption": [
+        "Elegiste pagar tras perder",
+        "la base de datos."
+      ],
+      "screen": [
+        "GAME_OVER"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Te mandan una clave que no funciona.",
+      "caption": [
+        "Te mandan una clave",
+        "que no funciona."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "La empresa pierde los datos.",
+      "caption": [
+        "La empresa pierde los",
+        "datos."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "El lunes te despiden por encubrimiento.",
+      "caption": [
+        "El lunes te despiden",
+        "por encubrimiento."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Nunca pagues un rescate sin garantía ni bacaps.",
+      "caption": [
+        "Nunca pagues un rescate",
+        "sin garantía ni bacaps."
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "sentence over 9 words",
+    "'backups' not respelled for Spanish TTS"
+  ]
+}

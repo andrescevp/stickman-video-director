@@ -1,0 +1,66 @@
+{
+  "id": "F_BBBBA",
+  "series": "El Ransomware del Viernes",
+  "level": 6,
+  "route": "BBBBA",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "FINAL_LEYENDA",
+  "options": {
+    "A": "—",
+    "B": "—"
+  },
+  "beats": [
+    {
+      "kind": "reveal",
+      "pose": "thumbsup",
+      "text": "Cazaste la puerta trasera antes de abrir.",
+      "caption": [
+        "Cazaste la puerta trasera",
+        "antes de abrir."
+      ],
+      "screen": [
+        "FINAL_LEYENDA"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Limpiaste la imagen.",
+      "caption": [
+        "Limpiaste la imagen."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Rotaste todas las claves y sesiones.",
+      "caption": [
+        "Rotaste todas las claves",
+        "y sesiones."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Cero datos robados.",
+      "caption": [
+        "Cero datos robados."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Lunes tranquilo.",
+      "caption": [
+        "Lunes tranquilo."
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "first sentence has 17 words"
+  ]
+}

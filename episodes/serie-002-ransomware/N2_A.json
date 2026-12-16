@@ -1,0 +1,134 @@
+{
+  "id": "N2_A",
+  "series": "El Ransomware del Viernes",
+  "level": 2,
+  "route": "A",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "RAM PERDIDA",
+  "options": {
+    "A": "Restaurar en nodo nuevo ya",
+    "B": "Revocar IAM y aislar subred"
+  },
+  "beats": [
+    {
+      "kind": "hook",
+      "pose": "panic",
+      "text": "Apagaste el servidor en seco.",
+      "caption": [
+        "Apagaste el servidor en",
+        "seco."
+      ],
+      "screen": [
+        "RAM PERDIDA"
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "shock",
+      "text": "Pero el ataque ya saltó al nodo de bacaps.",
+      "caption": [
+        "Pero el ataque ya",
+        "saltó al nodo de"
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "thinking",
+      "text": "La güeb está caída.",
+      "caption": [
+        "La güeb está caída."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción A. Levantas un servidor limpio en la misma red.",
+      "caption": [
+        "Opción A. Levantas un",
+        "servidor limpio en la"
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Restauras ya.",
+      "caption": [
+        "Restauras ya."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción B. Dejas la güeb caída más tiempo.",
+      "caption": [
+        "Opción B. Dejas la",
+        "güeb caída más tiempo."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Revocas primero todas las claves de la nube.",
+      "caption": [
+        "Revocas primero todas las",
+        "claves de la nube."
+      ]
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Tres.",
+      "caption": [
+        "Tres."
+      ],
+      "count": 3,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Dos.",
+      "caption": [
+        "Dos."
+      ],
+      "count": 2,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Uno.",
+      "caption": [
+        "Uno."
+      ],
+      "count": 1,
+      "bob": 1
+    },
+    {
+      "kind": "vote",
+      "pose": "thinking",
+      "text": "¿A o B?",
+      "caption": [
+        "¿A o B?"
+      ]
+    },
+    {
+      "kind": "vote",
+      "pose": "thumbsup",
+      "text": "Vota A o B para la siguiente parte.",
+      "caption": [
+        "Vota A o B",
+        "para la siguiente parte."
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "frases de más de nueve palabras",
+    "web y backups sin respeluar para TTS",
+    "opciones con sesgo: A justificada con facturar, B castigada con dejar la web caída"
+  ]
+}

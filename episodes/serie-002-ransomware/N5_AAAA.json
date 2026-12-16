@@ -1,0 +1,154 @@
+{
+  "id": "N5_AAAA",
+  "series": "El Ransomware del Viernes",
+  "level": 5,
+  "route": "AAAA",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "BD ROTA",
+  "options": {
+    "A": "Pagar rescate en secreto",
+    "B": "No pagar y declarar incidente"
+  },
+  "beats": [
+    {
+      "kind": "hook",
+      "pose": "panic",
+      "text": "Los archivos físicos estaban corruptos.",
+      "caption": [
+        "Los archivos físicos estaban",
+        "corruptos."
+      ],
+      "screen": [
+        "BD ROTA"
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "shock",
+      "text": "La base de datos no levanta.",
+      "caption": [
+        "La base de datos",
+        "no levanta."
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "thinking",
+      "text": "Encima llega un correo.",
+      "caption": [
+        "Encima llega un correo."
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "panic",
+      "text": "Piden dos bitcóins por la clave.",
+      "caption": [
+        "Piden dos bitcóins por",
+        "la clave."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción A. Convences a dirección de pagar.",
+      "caption": [
+        "Opción A. Convences a",
+        "dirección de pagar."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Sin datos no hay empresa.",
+      "caption": [
+        "Sin datos no hay",
+        "empresa."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción B. Te niegas a pagar.",
+      "caption": [
+        "Opción B. Te niegas",
+        "a pagar."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "La base se queda rota.",
+      "caption": [
+        "La base se queda",
+        "rota."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Activas el protocolo legal de incidente.",
+      "caption": [
+        "Activas el protocolo legal",
+        "de incidente."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "defeat",
+      "text": "La base sigue rota dos días más.",
+      "caption": [
+        "La base sigue rota",
+        "dos días más."
+      ]
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Tres.",
+      "caption": [
+        "Tres."
+      ],
+      "count": 3,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Dos.",
+      "caption": [
+        "Dos."
+      ],
+      "count": 2,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Uno.",
+      "caption": [
+        "Uno."
+      ],
+      "count": 1,
+      "bob": 1
+    },
+    {
+      "kind": "vote",
+      "pose": "thumbsup",
+      "text": "Última decisión: ¿A o B?",
+      "caption": [
+        "Última decisión: ¿A o",
+        "B?"
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "frases de más de 9 palabras",
+    "«bitcoins» sin respelling",
+    "spoiler: «para intentar rescatar el día» sesga hacia pagar"
+  ]
+}

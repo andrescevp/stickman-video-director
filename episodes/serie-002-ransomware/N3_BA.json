@@ -1,0 +1,127 @@
+{
+  "id": "N3_BA",
+  "series": "El Ransomware del Viernes",
+  "level": 3,
+  "route": "BA",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "DUMP RAM OK",
+  "options": {
+    "A": "Bloquear bucket y rotar claves",
+    "B": "Seguir analizando el volcado"
+  },
+  "beats": [
+    {
+      "kind": "hook",
+      "pose": "panic",
+      "text": "Volcaste la memoria ram intacta.",
+      "caption": [
+        "Volcaste la memoria ram",
+        "intacta."
+      ],
+      "screen": [
+        "DUMP RAM OK"
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "shock",
+      "text": "Pero el atacante usó tus claves de la nube.",
+      "caption": [
+        "Pero el atacante usó",
+        "tus claves de la"
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "thinking",
+      "text": "Entró al báquet de bacaps.",
+      "caption": [
+        "Entró al báquet de",
+        "bacaps."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción A. Bloqueas el báquet.",
+      "caption": [
+        "Opción A. Bloqueas el",
+        "báquet."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Rotas todas las claves de inmediato.",
+      "caption": [
+        "Rotas todas las claves",
+        "de inmediato."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción B. Sacas la clave de descifrado de la ram.",
+      "caption": [
+        "Opción B. Sacas la",
+        "clave de descifrado de"
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Salvas primero el servidor principal.",
+      "caption": [
+        "Salvas primero el servidor",
+        "principal."
+      ]
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Tres.",
+      "caption": [
+        "Tres."
+      ],
+      "count": 3,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Dos.",
+      "caption": [
+        "Dos."
+      ],
+      "count": 2,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Uno.",
+      "caption": [
+        "Uno."
+      ],
+      "count": 1,
+      "bob": 1
+    },
+    {
+      "kind": "vote",
+      "pose": "thumbsup",
+      "text": "¿A o B?",
+      "caption": [
+        "¿A o B?"
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "frases de más de nueve palabras",
+    "bucket sin respeluar",
+    "opción B dice para salvar el servidor, lo que sesga"
+  ]
+}

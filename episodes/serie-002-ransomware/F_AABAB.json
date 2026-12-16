@@ -1,0 +1,68 @@
+{
+  "id": "F_AABAB",
+  "series": "El Ransomware del Viernes",
+  "level": 6,
+  "route": "AABAB",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "FINAL_SUPERVIVENCIA",
+  "options": {
+    "A": "—",
+    "B": "—"
+  },
+  "beats": [
+    {
+      "kind": "reveal",
+      "pose": "thumbsup",
+      "text": "Revisaste los lógs de salida.",
+      "caption": [
+        "Revisaste los lógs de",
+        "salida."
+      ],
+      "screen": [
+        "FINAL_SUPERVIVENCIA"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Viste que solo salieron unos pocos kilobáits.",
+      "caption": [
+        "Viste que solo salieron",
+        "unos pocos kilobáits."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Era un farol.",
+      "caption": [
+        "Era un farol."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Salvas los pedidos y ahorras dos bitcóin.",
+      "caption": [
+        "Salvas los pedidos y",
+        "ahorras dos bitcóin."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "El lunes te felicitan.",
+      "caption": [
+        "El lunes te felicitan."
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "sentences over 9 words",
+    "'logs', 'kilobytes' and 'bitcoins' not respelled for Spanish TTS"
+  ]
+}

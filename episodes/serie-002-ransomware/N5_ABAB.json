@@ -1,0 +1,124 @@
+{
+  "id": "N5_ABAB",
+  "series": "El Ransomware del Viernes",
+  "level": 5,
+  "route": "ABAB",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "TABLAS DAÑADAS",
+  "options": {
+    "A": "Forzar reparación en producción",
+    "B": "Volver al backup limpio y asumir 20 min"
+  },
+  "beats": [
+    {
+      "kind": "hook",
+      "pose": "panic",
+      "text": "Importaste desde el disco viejo.",
+      "caption": [
+        "Importaste desde el disco",
+        "viejo."
+      ],
+      "screen": [
+        "TABLAS DAÑADAS"
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "shock",
+      "text": "Entraron páginas corruptas.",
+      "caption": [
+        "Entraron páginas corruptas."
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "thinking",
+      "text": "La base de datos escupe errores quinientos.",
+      "caption": [
+        "La base de datos",
+        "escupe errores quinientos."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción A. ejecutas herramientas de reparación en producción.",
+      "caption": [
+        "Opción A. ejecutas herramientas",
+        "de reparación en producción."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción B. tiras todo atrás.",
+      "caption": [
+        "Opción B. tiras todo",
+        "atrás."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Vuelves al bacap anterior.",
+      "caption": [
+        "Vuelves al bacap anterior."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Asumes veinte minutos perdidos.",
+      "caption": [
+        "Asumes veinte minutos perdidos."
+      ]
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Tres.",
+      "caption": [
+        "Tres."
+      ],
+      "count": 3,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Dos.",
+      "caption": [
+        "Dos."
+      ],
+      "count": 2,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Uno.",
+      "caption": [
+        "Uno."
+      ],
+      "count": 1,
+      "bob": 1
+    },
+    {
+      "kind": "vote",
+      "pose": "thumbsup",
+      "text": "¿A o B?",
+      "caption": [
+        "¿A o B?"
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "'cinco cientos' suena mal en voz sintética",
+    "frases de más de 9 palabras",
+    "'bacap limpio' insinúa la opción correcta"
+  ]
+}

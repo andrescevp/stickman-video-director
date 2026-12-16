@@ -1,0 +1,61 @@
+{
+  "id": "F_AAAAB",
+  "series": "El Ransomware del Viernes",
+  "level": 6,
+  "route": "AAAAB",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "FINAL_CAOS_CONTROLADO",
+  "options": {
+    "A": "—",
+    "B": "—"
+  },
+  "beats": [
+    {
+      "kind": "reveal",
+      "pose": "thumbsup",
+      "text": "No pagaste y declaraste el incidente.",
+      "caption": [
+        "No pagaste y declaraste",
+        "el incidente."
+      ],
+      "screen": [
+        "FINAL_CAOS_CONTROLADO"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Perdiste los pedidos del día por no aislar a tiempo.",
+      "caption": [
+        "Perdiste los pedidos del",
+        "día por no aislar"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Pero evitaste una multa millonaria.",
+      "caption": [
+        "Pero evitaste una multa",
+        "millonaria."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Conservas el puesto tras un postmórtem durísimo.",
+      "caption": [
+        "Conservas el puesto tras",
+        "un postmórtem durísimo."
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "sentence over 9 words",
+    "'post-mortem' has a hyphen and is not respelled"
+  ]
+}

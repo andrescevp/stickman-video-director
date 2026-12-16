@@ -1,0 +1,59 @@
+{
+  "id": "F_BABAB",
+  "series": "El Ransomware del Viernes",
+  "level": 6,
+  "route": "BABAB",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "FINAL_CAOS_CONTROLADO",
+  "options": {
+    "A": "—",
+    "B": "—"
+  },
+  "beats": [
+    {
+      "kind": "reveal",
+      "pose": "thumbsup",
+      "text": "Tiraste el servidor justo a tiempo.",
+      "caption": [
+        "Tiraste el servidor justo",
+        "a tiempo."
+      ],
+      "screen": [
+        "FINAL_CAOS_CONTROLADO"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Evitaste que sacaran datos críticos.",
+      "caption": [
+        "Evitaste que sacaran datos",
+        "críticos."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Perdiste la noche migrando a limpio.",
+      "caption": [
+        "Perdiste la noche migrando",
+        "a limpio."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Pero salvaste la empresa.",
+      "caption": [
+        "Pero salvaste la empresa."
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "primera frase de más de nueve palabras"
+  ]
+}

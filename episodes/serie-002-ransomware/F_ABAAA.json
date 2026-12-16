@@ -1,0 +1,60 @@
+{
+  "id": "F_ABAAA",
+  "series": "El Ransomware del Viernes",
+  "level": 6,
+  "route": "ABAAA",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "GAME_OVER",
+  "options": {
+    "A": "—",
+    "B": "—"
+  },
+  "beats": [
+    {
+      "kind": "reveal",
+      "pose": "thumbsup",
+      "text": "Hiciste casi todo bien.",
+      "caption": [
+        "Hiciste casi todo bien."
+      ],
+      "screen": [
+        "GAME_OVER"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Tropezaste en el último metro.",
+      "caption": [
+        "Tropezaste en el último",
+        "metro."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Pagar dos bítcoins financia al atacante.",
+      "caption": [
+        "Pagar dos bítcoins financia",
+        "al atacante."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Ocultar la brecha te cuesta el puesto.",
+      "caption": [
+        "Ocultar la brecha te",
+        "cuesta el puesto."
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "frase de más de 9 palabras",
+    "bitcoins sin adaptar para TTS"
+  ]
+}

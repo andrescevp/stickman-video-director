@@ -1,0 +1,53 @@
+{
+  "id": "F_BAAAA",
+  "series": "El Ransomware del Viernes",
+  "level": 6,
+  "route": "BAAAA",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "GAME_OVER",
+  "options": {
+    "A": "—",
+    "B": "—"
+  },
+  "beats": [
+    {
+      "kind": "reveal",
+      "pose": "thumbsup",
+      "text": "Salvaste la memoria, las copias y los pedidos.",
+      "caption": [
+        "Salvaste la memoria, las",
+        "copias y los pedidos."
+      ],
+      "screen": [
+        "GAME_OVER"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Pero regalaste dos bit-coins a un farol.",
+      "caption": [
+        "Pero regalaste dos bit-coins",
+        "a un farol."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Nunca pagues sin revisar los registros del tráfico saliente.",
+      "caption": [
+        "Nunca pagues sin revisar",
+        "los registros del tráfico"
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "frase de más de nueve palabras",
+    "ram, bitcoins y logs en inglés sin respelling",
+    "los puntos suspensivos no son seguros para TTS"
+  ]
+}

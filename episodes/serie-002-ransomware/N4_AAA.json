@@ -1,0 +1,134 @@
+{
+  "id": "N4_AAA",
+  "series": "El Ransomware del Viernes",
+  "level": 4,
+  "route": "AAA",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "BASE DE DATOS CORRUPTA",
+  "options": {
+    "A": "Copiar archivos físicos de disco",
+    "B": "Restaurar backup de hace 24h"
+  },
+  "beats": [
+    {
+      "kind": "hook",
+      "pose": "panic",
+      "text": "Hiciste ridiplói.",
+      "caption": [
+        "Hiciste ridiplói."
+      ],
+      "screen": [
+        "BASE DE DATOS CORRUPTA"
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "shock",
+      "text": "Pero el volumen compartido seguía tocado.",
+      "caption": [
+        "Pero el volumen compartido",
+        "seguía tocado."
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "thinking",
+      "text": "La base de datos no arranca.",
+      "caption": [
+        "La base de datos",
+        "no arranca."
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "panic",
+      "text": "Faltan cuatrocientos pedidos de hoy.",
+      "caption": [
+        "Faltan cuatrocientos pedidos de",
+        "hoy."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción A. Copias los archivos físicos de postgrés.",
+      "caption": [
+        "Opción A. Copias los",
+        "archivos físicos de postgrés."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Los sacas del disco infectado.",
+      "caption": [
+        "Los sacas del disco",
+        "infectado."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción B. Restauras el último bacap frío de ayer.",
+      "caption": [
+        "Opción B. Restauras el",
+        "último bacap frío de"
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Pierdes el día.",
+      "caption": [
+        "Pierdes el día."
+      ]
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Tres.",
+      "caption": [
+        "Tres."
+      ],
+      "count": 3,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Dos.",
+      "caption": [
+        "Dos."
+      ],
+      "count": 2,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Uno.",
+      "caption": [
+        "Uno."
+      ],
+      "count": 1,
+      "bob": 1
+    },
+    {
+      "kind": "vote",
+      "pose": "thumbsup",
+      "text": "¿A o B?",
+      "caption": [
+        "¿A o B?"
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "frases de más de nueve palabras",
+    "redeploy sin respeluar",
+    "opciones con sesgo: intentar rescatarlos frente a asumir la pérdida"
+  ]
+}

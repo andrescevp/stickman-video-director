@@ -1,0 +1,50 @@
+{
+  "id": "F_BAABB",
+  "series": "El Ransomware del Viernes",
+  "level": 6,
+  "route": "BAABB",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "FINAL_SUPERVIVENCIA",
+  "options": {
+    "A": "—",
+    "B": "—"
+  },
+  "beats": [
+    {
+      "kind": "reveal",
+      "pose": "thumbsup",
+      "text": "Exportaste el volcado ese-cu-ele a una máquina virgen.",
+      "caption": [
+        "Exportaste el volcado ese-cu-ele",
+        "a una máquina virgen."
+      ],
+      "screen": [
+        "FINAL_SUPERVIVENCIA"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Salvaste los datos sin arrastrar ni un archivo infectado.",
+      "caption": [
+        "Salvaste los datos sin",
+        "arrastrar ni un archivo"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Jugada maestra.",
+      "caption": [
+        "Jugada maestra."
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "primera frase de más de nueve palabras"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "F_ABBBA",
+  "series": "El Ransomware del Viernes",
+  "level": 6,
+  "route": "ABBBA",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "GAME_OVER",
+  "options": {
+    "A": "—",
+    "B": "—"
+  },
+  "beats": [
+    {
+      "kind": "reveal",
+      "pose": "thumbsup",
+      "text": "Destruiste el nodo a tiempo.",
+      "caption": [
+        "Destruiste el nodo a",
+        "tiempo."
+      ],
+      "screen": [
+        "GAME_OVER"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Aun así pagaste por pánico.",
+      "caption": [
+        "Aun así pagaste por",
+        "pánico."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Los lógs demuestran después que nunca se llevaron nada.",
+      "caption": [
+        "Los lógs demuestran después",
+        "que nunca se llevaron"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Regalaste dos bítcoins por nada.",
+      "caption": [
+        "Regalaste dos bítcoins por",
+        "nada."
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "frase de más de 9 palabras",
+    "logs y bitcoins sin adaptar para TTS"
+  ]
+}

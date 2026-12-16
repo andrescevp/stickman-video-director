@@ -1,0 +1,109 @@
+{
+  "id": "N4_BAA",
+  "series": "El Ransomware del Viernes",
+  "level": 4,
+  "route": "BAA",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "BUCKET CERRADO",
+  "options": {
+    "A": "Usar copia inmutable + logs WAL",
+    "B": "Usar clave de RAM en disco cifrado"
+  },
+  "beats": [
+    {
+      "kind": "hook",
+      "pose": "panic",
+      "text": "Cerraste el báquet a tiempo.",
+      "caption": [
+        "Cerraste el báquet a",
+        "tiempo."
+      ],
+      "screen": [
+        "BUCKET CERRADO"
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "shock",
+      "text": "La copia inmutable resistió intacta.",
+      "caption": [
+        "La copia inmutable resistió",
+        "intacta."
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "thinking",
+      "text": "Además tienes el volcado de ram.",
+      "caption": [
+        "Además tienes el volcado",
+        "de ram."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción A. Restauras la copia inmutable más los lógs.",
+      "caption": [
+        "Opción A. Restauras la",
+        "copia inmutable más los"
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción B. Intentas descifrar el disco original con la ram.",
+      "caption": [
+        "Opción B. Intentas descifrar",
+        "el disco original con"
+      ]
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Tres.",
+      "caption": [
+        "Tres."
+      ],
+      "count": 3,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Dos.",
+      "caption": [
+        "Dos."
+      ],
+      "count": 2,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Uno.",
+      "caption": [
+        "Uno."
+      ],
+      "count": 1,
+      "bob": 1
+    },
+    {
+      "kind": "vote",
+      "pose": "thumbsup",
+      "text": "¿A o B?",
+      "caption": [
+        "¿A o B?"
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "frases de más de 9 palabras",
+    "«bucket» y «logs» sin respelling",
+    "spoiler: «para no perder ni un segundo de datos» vende la B"
+  ]
+}

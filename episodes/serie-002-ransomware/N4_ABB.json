@@ -1,0 +1,143 @@
+{
+  "id": "N4_ABB",
+  "series": "El Ransomware del Viernes",
+  "level": 4,
+  "route": "ABB",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "PARCHE APLICADO",
+  "options": {
+    "A": "Ignorar cron y restaurar BD",
+    "B": "Destruir nodo y empezar limpio"
+  },
+  "beats": [
+    {
+      "kind": "hook",
+      "pose": "panic",
+      "text": "Parcheaste la imagen y casi estás en línea.",
+      "caption": [
+        "Parcheaste la imagen y",
+        "casi estás en línea."
+      ],
+      "screen": [
+        "PARCHE APLICADO"
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "shock",
+      "text": "Revisas los procesos.",
+      "caption": [
+        "Revisas los procesos."
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "thinking",
+      "text": "Ves una tarea programada desconocida.",
+      "caption": [
+        "Ves una tarea programada",
+        "desconocida."
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "panic",
+      "text": "Se ejecuta cada minuto.",
+      "caption": [
+        "Se ejecuta cada minuto."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción A. La borras a mano en diez segundos.",
+      "caption": [
+        "Opción A. La borras",
+        "a mano en diez"
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "No pierdes la restauración que llevas hecha.",
+      "caption": [
+        "No pierdes la restauración",
+        "que llevas hecha."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción B. Destruyes el nodo.",
+      "caption": [
+        "Opción B. Destruyes el",
+        "nodo."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Arrancas limpio, sin nada que auditar.",
+      "caption": [
+        "Arrancas limpio, sin nada",
+        "que auditar."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Arrancas en una máquina recién creada.",
+      "caption": [
+        "Arrancas en una máquina",
+        "recién creada."
+      ]
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Tres.",
+      "caption": [
+        "Tres."
+      ],
+      "count": 3,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Dos.",
+      "caption": [
+        "Dos."
+      ],
+      "count": 2,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Uno.",
+      "caption": [
+        "Uno."
+      ],
+      "count": 1,
+      "bob": 1
+    },
+    {
+      "kind": "vote",
+      "pose": "thumbsup",
+      "text": "¿A o B?",
+      "caption": [
+        "¿A o B?"
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "frases de más de 9 palabras",
+    "«online» sin respelling",
+    "spoiler: «para no retrasar más» empuja a la A"
+  ]
+}

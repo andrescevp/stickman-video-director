@@ -1,0 +1,60 @@
+{
+  "id": "F_AABBA",
+  "series": "El Ransomware del Viernes",
+  "level": 6,
+  "route": "AABBA",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "GAME_OVER",
+  "options": {
+    "A": "—",
+    "B": "—"
+  },
+  "beats": [
+    {
+      "kind": "reveal",
+      "pose": "thumbsup",
+      "text": "Dejaste las sesiones abiertas.",
+      "caption": [
+        "Dejaste las sesiones abiertas."
+      ],
+      "screen": [
+        "GAME_OVER"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "El atacante reutilizó un tóken de administrador.",
+      "caption": [
+        "El atacante reutilizó un",
+        "tóken de administrador."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Lo habían robado el viernes.",
+      "caption": [
+        "Lo habían robado el",
+        "viernes."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "El domingo de noche vuelven a vaciar la tienda.",
+      "caption": [
+        "El domingo de noche",
+        "vuelven a vaciar la"
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "sentences over 9 words",
+    "'token' not respelled for Spanish TTS"
+  ]
+}

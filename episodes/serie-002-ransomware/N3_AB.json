@@ -1,0 +1,143 @@
+{
+  "id": "N3_AB",
+  "series": "El Ransomware del Viernes",
+  "level": 3,
+  "route": "AB",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "IAM REVOCADO",
+  "options": {
+    "A": "Reconstruir imagen desde cero",
+    "B": "Parchear la imagen actual"
+  },
+  "beats": [
+    {
+      "kind": "hook",
+      "pose": "panic",
+      "text": "Revocaste las claves y frenaste al atacante.",
+      "caption": [
+        "Revocaste las claves y",
+        "frenaste al atacante."
+      ],
+      "screen": [
+        "IAM REVOCADO"
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "shock",
+      "text": "Pero encuentras una puerta trasera.",
+      "caption": [
+        "Pero encuentras una puerta",
+        "trasera."
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "thinking",
+      "text": "Está en tu imagen dóker de producción.",
+      "caption": [
+        "Está en tu imagen",
+        "dóker de producción."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción A. Tiras la imagen a la basura.",
+      "caption": [
+        "Opción A. Tiras la",
+        "imagen a la basura."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Compilas desde cero con una imagen oficial.",
+      "caption": [
+        "Compilas desde cero con",
+        "una imagen oficial."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Tardas horas.",
+      "caption": [
+        "Tardas horas."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción B. Eliminas el escrip malicioso de la imagen actual.",
+      "caption": [
+        "Opción B. Eliminas el",
+        "escrip malicioso de la"
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Solo una línea.",
+      "caption": [
+        "Solo una línea."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Vuelves onlain en cinco minutos.",
+      "caption": [
+        "Vuelves onlain en cinco",
+        "minutos."
+      ]
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Tres.",
+      "caption": [
+        "Tres."
+      ],
+      "count": 3,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Dos.",
+      "caption": [
+        "Dos."
+      ],
+      "count": 2,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Uno.",
+      "caption": [
+        "Uno."
+      ],
+      "count": 1,
+      "bob": 1
+    },
+    {
+      "kind": "vote",
+      "pose": "thumbsup",
+      "text": "¿A o B?",
+      "caption": [
+        "¿A o B?"
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "frases de más de nueve palabras",
+    "script y online sin respeluar",
+    "opción A suena a basura y B a atajo, lo que sesga"
+  ]
+}

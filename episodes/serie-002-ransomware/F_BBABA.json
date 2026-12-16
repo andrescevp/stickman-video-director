@@ -1,0 +1,67 @@
+{
+  "id": "F_BBABA",
+  "series": "El Ransomware del Viernes",
+  "level": 6,
+  "route": "BBABA",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "FINAL_SUPERVIVENCIA",
+  "options": {
+    "A": "—",
+    "B": "—"
+  },
+  "beats": [
+    {
+      "kind": "reveal",
+      "pose": "thumbsup",
+      "text": "Corregiste el error a tiempo.",
+      "caption": [
+        "Corregiste el error a",
+        "tiempo."
+      ],
+      "screen": [
+        "FINAL_SUPERVIVENCIA"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Tiraste los archivos corruptos.",
+      "caption": [
+        "Tiraste los archivos corruptos."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Restauraste con bacap y lógs de transacciones.",
+      "caption": [
+        "Restauraste con bacap y",
+        "lógs de transacciones."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Producción estable.",
+      "caption": [
+        "Producción estable."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Tu puesto, a salvo.",
+      "caption": [
+        "Tu puesto, a salvo."
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "first sentence has about 16 words",
+    "English term 'logs' not respelled"
+  ]
+}

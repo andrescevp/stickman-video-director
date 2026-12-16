@@ -1,0 +1,153 @@
+{
+  "id": "N4_BBB",
+  "series": "El Ransomware del Viernes",
+  "level": 4,
+  "route": "BBB",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "REDEPLOY LISTO",
+  "options": {
+    "A": "Abrir tráfico y monitorizar",
+    "B": "Frenar lanzamiento y revisar imagen base"
+  },
+  "beats": [
+    {
+      "kind": "hook",
+      "pose": "panic",
+      "text": "Volviste a desplegar sobre la misma imagen base.",
+      "caption": [
+        "Volviste a desplegar sobre",
+        "la misma imagen base."
+      ],
+      "screen": [
+        "REDEPLOY LISTO"
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "shock",
+      "text": "La web ya responde en pruebas.",
+      "caption": [
+        "La web ya responde",
+        "en pruebas."
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "thinking",
+      "text": "Pero ves una conexión saliente rara.",
+      "caption": [
+        "Pero ves una conexión",
+        "saliente rara."
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "panic",
+      "text": "Va hacia una i pe desconocida.",
+      "caption": [
+        "Va hacia una i",
+        "pe desconocida."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción A. Abres el tráfico ya.",
+      "caption": [
+        "Opción A. Abres el",
+        "tráfico ya."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Los clientes vuelven a comprar.",
+      "caption": [
+        "Los clientes vuelven a",
+        "comprar."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Y lo vigilas desde el cortafuegos.",
+      "caption": [
+        "Y lo vigilas desde",
+        "el cortafuegos."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción B. Frenas todo antes de abrir.",
+      "caption": [
+        "Opción B. Frenas todo",
+        "antes de abrir."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "La tienda sigue cerrada.",
+      "caption": [
+        "La tienda sigue cerrada."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Auditas la imagen base completa.",
+      "caption": [
+        "Auditas la imagen base",
+        "completa."
+      ]
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Tres.",
+      "caption": [
+        "Tres."
+      ],
+      "count": 3,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Dos.",
+      "caption": [
+        "Dos."
+      ],
+      "count": 2,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Uno.",
+      "caption": [
+        "Uno."
+      ],
+      "count": 1,
+      "bob": 1
+    },
+    {
+      "kind": "vote",
+      "pose": "thumbsup",
+      "text": "¿A o B?",
+      "caption": [
+        "¿A o B?"
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "frases de más de 9 palabras",
+    "«redeploy» y «firewall» sin respelling o sin adaptar",
+    "«i-pe» lleva guion"
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "id": "N3_AA",
+  "series": "El Ransomware del Viernes",
+  "level": 3,
+  "route": "AA",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "NODO NUEVO INFECTADO",
+  "options": {
+    "A": "Matar contenedor y redeploy",
+    "B": "Apagar toda la VPC y auditar"
+  },
+  "beats": [
+    {
+      "kind": "hook",
+      "pose": "panic",
+      "text": "Restauraste el bacap en la misma red.",
+      "caption": [
+        "Restauraste el bacap en",
+        "la misma red."
+      ],
+      "screen": [
+        "NODO NUEVO INFECTADO"
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "shock",
+      "text": "En tres minutos el atacante volvió a entrar.",
+      "caption": [
+        "En tres minutos el",
+        "atacante volvió a entrar."
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "thinking",
+      "text": "Entró por un contenedor dóker con permisos de rút.",
+      "caption": [
+        "Entró por un contenedor",
+        "dóker con permisos de"
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción A. Matas ese contenedor.",
+      "caption": [
+        "Opción A. Matas ese",
+        "contenedor."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Haces un ridiplói limpio del código.",
+      "caption": [
+        "Haces un ridiplói limpio",
+        "del código."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Recuperas el tráfico.",
+      "caption": [
+        "Recuperas el tráfico."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción B. Apagas toda la red privada de golpe.",
+      "caption": [
+        "Opción B. Apagas toda",
+        "la red privada de"
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "La empresa queda a cero para auditar.",
+      "caption": [
+        "La empresa queda a",
+        "cero para auditar."
+      ]
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Tres.",
+      "caption": [
+        "Tres."
+      ],
+      "count": 3,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Dos.",
+      "caption": [
+        "Dos."
+      ],
+      "count": 2,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Uno.",
+      "caption": [
+        "Uno."
+      ],
+      "count": 1,
+      "bob": 1
+    },
+    {
+      "kind": "vote",
+      "pose": "thumbsup",
+      "text": "¿A o B?",
+      "caption": [
+        "¿A o B?"
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "frases de más de nueve palabras",
+    "redeploy sin respeluar",
+    "opción B con sesgo: dejas la empresa a cero"
+  ]
+}

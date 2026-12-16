@@ -1,0 +1,59 @@
+{
+  "id": "F_AAABB",
+  "series": "El Ransomware del Viernes",
+  "level": 6,
+  "route": "AAABB",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "FINAL_CAOS_CONTROLADO",
+  "options": {
+    "A": "—",
+    "B": "—"
+  },
+  "beats": [
+    {
+      "kind": "reveal",
+      "pose": "thumbsup",
+      "text": "Auditaste el tráfico y avisaste a tiempo.",
+      "caption": [
+        "Auditaste el tráfico y",
+        "avisaste a tiempo."
+      ],
+      "screen": [
+        "FINAL_CAOS_CONTROLADO"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Perdiste veinticuatro horas de pedidos por el caos inicial.",
+      "caption": [
+        "Perdiste veinticuatro horas de",
+        "pedidos por el caos"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Pero tu transparencia evitó la sanción legal.",
+      "caption": [
+        "Pero tu transparencia evitó",
+        "la sanción legal."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Sobrevives por los pelos.",
+      "caption": [
+        "Sobrevives por los pelos."
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "sentence over 9 words"
+  ]
+}

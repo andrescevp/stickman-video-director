@@ -1,0 +1,58 @@
+{
+  "id": "F_AABBB",
+  "series": "El Ransomware del Viernes",
+  "level": 6,
+  "route": "AABBB",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "FINAL_SUPERVIVENCIA",
+  "options": {
+    "A": "—",
+    "B": "—"
+  },
+  "beats": [
+    {
+      "kind": "reveal",
+      "pose": "thumbsup",
+      "text": "Invalidaste todas las sesiones y contraseñas.",
+      "caption": [
+        "Invalidaste todas las sesiones",
+        "y contraseñas."
+      ],
+      "screen": [
+        "FINAL_SUPERVIVENCIA"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Hubo quejas cinco minutos.",
+      "caption": [
+        "Hubo quejas cinco minutos."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Pero cortaste cualquier acceso residual.",
+      "caption": [
+        "Pero cortaste cualquier acceso",
+        "residual."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Salvaste la compañía.",
+      "caption": [
+        "Salvaste la compañía."
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "sentence over 9 words"
+  ]
+}

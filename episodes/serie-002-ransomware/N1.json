@@ -1,0 +1,137 @@
+{
+  "id": "N1",
+  "series": "El Ransomware del Viernes",
+  "level": 1,
+  "route": "",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "ALERTA: *.locked",
+  "options": {
+    "A": "shutdown -h now",
+    "B": "ip link set eth0 down"
+  },
+  "beats": [
+    {
+      "kind": "hook",
+      "pose": "panic",
+      "text": "Viernes, siete y cuarto de la tarde.",
+      "caption": [
+        "Viernes, siete y cuarto",
+        "de la tarde."
+      ],
+      "screen": [
+        "ALERTA: *.locked | DISCO 98%",
+        "A: shutdown -h now",
+        "B: ip link set eth0 down"
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "shock",
+      "text": "Entras a producción.",
+      "caption": [
+        "Entras a producción."
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "thinking",
+      "text": "Los archivos se renombran a punto lokt.",
+      "caption": [
+        "Los archivos se renombran",
+        "a punto lokt."
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "panic",
+      "text": "Pasa delante de tus ojos.",
+      "caption": [
+        "Pasa delante de tus",
+        "ojos."
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "shock",
+      "text": "Tienes diez segundos antes de que cifre todo.",
+      "caption": [
+        "Tienes diez segundos antes",
+        "de que cifre todo."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción A. Apagas el servidor en seco.",
+      "caption": [
+        "Opción A. Apagas el",
+        "servidor en seco."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción B. Cortas la red.",
+      "caption": [
+        "Opción B. Cortas la",
+        "red."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "La máquina sigue encendida.",
+      "caption": [
+        "La máquina sigue encendida."
+      ]
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Tres.",
+      "caption": [
+        "Tres."
+      ],
+      "count": 3,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Dos.",
+      "caption": [
+        "Dos."
+      ],
+      "count": 2,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Uno.",
+      "caption": [
+        "Uno."
+      ],
+      "count": 1,
+      "bob": 1
+    },
+    {
+      "kind": "vote",
+      "pose": "thumbsup",
+      "text": "Vota A o B para la parte dos.",
+      "caption": [
+        "Vota A o B",
+        "para la parte dos."
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "frases de más de nueve palabras",
+    "opción A suena a ventaja y B a defecto",
+    "pista de cuál es la correcta"
+  ]
+}

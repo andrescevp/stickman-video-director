@@ -1,0 +1,60 @@
+{
+  "id": "F_AAABA",
+  "series": "El Ransomware del Viernes",
+  "level": 6,
+  "route": "AAABA",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "GAME_OVER",
+  "options": {
+    "A": "—",
+    "B": "—"
+  },
+  "beats": [
+    {
+      "kind": "reveal",
+      "pose": "thumbsup",
+      "text": "Pagaste en silencio.",
+      "caption": [
+        "Pagaste en silencio."
+      ],
+      "screen": [
+        "GAME_OVER"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Al mes siguiente te extorsionan con la misma copia.",
+      "caption": [
+        "Al mes siguiente te",
+        "extorsionan con la misma"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "La noticia sale en prensa.",
+      "caption": [
+        "La noticia sale en",
+        "prensa."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "La multa por ocultar la brecha hunde la empresa.",
+      "caption": [
+        "La multa por ocultar",
+        "la brecha hunde la"
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "sentences over 9 words",
+    "tense mix (vuelven/sale)"
+  ]
+}

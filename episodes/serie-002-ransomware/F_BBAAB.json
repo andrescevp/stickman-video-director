@@ -1,0 +1,76 @@
+{
+  "id": "F_BBAAB",
+  "series": "El Ransomware del Viernes",
+  "level": 6,
+  "route": "BBAAB",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "FINAL_LEYENDA",
+  "options": {
+    "A": "—",
+    "B": "—"
+  },
+  "beats": [
+    {
+      "kind": "reveal",
+      "pose": "thumbsup",
+      "text": "Aislaste el sistema al instante.",
+      "caption": [
+        "Aislaste el sistema al",
+        "instante."
+      ],
+      "screen": [
+        "FINAL_LEYENDA"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Revocaste las claves.",
+      "caption": [
+        "Revocaste las claves."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Contenedor sin rút.",
+      "caption": [
+        "Contenedor sin rút."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Recuperaste a un punto anterior.",
+      "caption": [
+        "Recuperaste a un punto",
+        "anterior."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Cero euros pagados a un farol.",
+      "caption": [
+        "Cero euros pagados a",
+        "un farol."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Ascenso directo a arquitecto.",
+      "caption": [
+        "Ascenso directo a arquitecto."
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "first sentence has about 19 words",
+    "telegraphic list reads like a ticket, not speech"
+  ]
+}

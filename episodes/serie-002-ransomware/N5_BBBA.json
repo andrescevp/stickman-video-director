@@ -1,0 +1,116 @@
+{
+  "id": "N5_BBBA",
+  "series": "El Ransomware del Viernes",
+  "level": 5,
+  "route": "BBBA",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "TRAFICO ABIERTO",
+  "options": {
+    "A": "Bloquear IP y ocultar lo ocurrido",
+    "B": "Bajar producción y declarar brecha"
+  },
+  "beats": [
+    {
+      "kind": "hook",
+      "pose": "panic",
+      "text": "Abriste el tráfico con la puerta trasera viva.",
+      "caption": [
+        "Abriste el tráfico con",
+        "la puerta trasera viva."
+      ],
+      "screen": [
+        "TRAFICO ABIERTO"
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "shock",
+      "text": "En diez minutos el atacante descargó cincuenta mil filas.",
+      "caption": [
+        "En diez minutos el",
+        "atacante descargó cincuenta mil"
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "thinking",
+      "text": "Eran de clientes.",
+      "caption": [
+        "Eran de clientes."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción A. bloqueas la i-pe y lo tapas.",
+      "caption": [
+        "Opción A. bloqueas la",
+        "i-pe y lo tapas."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción B. bajas producción y cierras la brecha.",
+      "caption": [
+        "Opción B. bajas producción",
+        "y cierras la brecha."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Avisas a legal de inmediato.",
+      "caption": [
+        "Avisas a legal de",
+        "inmediato."
+      ]
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Tres.",
+      "caption": [
+        "Tres."
+      ],
+      "count": 3,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Dos.",
+      "caption": [
+        "Dos."
+      ],
+      "count": 2,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Uno.",
+      "caption": [
+        "Uno."
+      ],
+      "count": 1,
+      "bob": 1
+    },
+    {
+      "kind": "vote",
+      "pose": "thumbsup",
+      "text": "¿A o B?",
+      "caption": [
+        "¿A o B?"
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "frases de más de nueve palabras",
+    "la opción A revela una motivación egoísta que delata la respuesta"
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "N5_BAAB",
+  "series": "El Ransomware del Viernes",
+  "level": 5,
+  "route": "BAAB",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "DISCO DESCIFRADO",
+  "options": {
+    "A": "Abrir producción en ese mismo disco",
+    "B": "Exportar solo SQL a máquina virgen"
+  },
+  "beats": [
+    {
+      "kind": "hook",
+      "pose": "panic",
+      "text": "Descifraste el disco con la clave de la memoria.",
+      "caption": [
+        "Descifraste el disco con",
+        "la clave de la"
+      ],
+      "screen": [
+        "DISCO DESCIFRADO"
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "shock",
+      "text": "Pero el sistema operativo lo tocó el atacante.",
+      "caption": [
+        "Pero el sistema operativo",
+        "lo tocó el atacante."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción A. abres producción ahí mismo.",
+      "caption": [
+        "Opción A. abres producción",
+        "ahí mismo."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción B. haces un volcado lógico en ese-cu-ele.",
+      "caption": [
+        "Opción B. haces un",
+        "volcado lógico en ese-cu-ele."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Lo cargas en una máquina virgen.",
+      "caption": [
+        "Lo cargas en una",
+        "máquina virgen."
+      ]
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Tres.",
+      "caption": [
+        "Tres."
+      ],
+      "count": 3,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Dos.",
+      "caption": [
+        "Dos."
+      ],
+      "count": 2,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Uno.",
+      "caption": [
+        "Uno."
+      ],
+      "count": 1,
+      "bob": 1
+    },
+    {
+      "kind": "vote",
+      "pose": "thumbsup",
+      "text": "¿A o B?",
+      "caption": [
+        "¿A o B?"
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "frases de más de nueve palabras",
+    "la opción A insinúa ahorro de tiempo",
+    "la opción B se corta en dos frases largas"
+  ]
+}

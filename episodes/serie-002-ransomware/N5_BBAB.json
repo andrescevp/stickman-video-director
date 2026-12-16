@@ -1,0 +1,125 @@
+{
+  "id": "N5_BBAB",
+  "series": "El Ransomware del Viernes",
+  "level": 5,
+  "route": "BBAB",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "ARCHIVOS CORRUPTOS",
+  "options": {
+    "A": "Revertir y aplicar backup + WAL",
+    "B": "Editar binarios de Postgres a mano"
+  },
+  "beats": [
+    {
+      "kind": "hook",
+      "pose": "panic",
+      "text": "Copiaste archivos físicos del disco viejo.",
+      "caption": [
+        "Copiaste archivos físicos del",
+        "disco viejo."
+      ],
+      "screen": [
+        "ARCHIVOS CORRUPTOS"
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "shock",
+      "text": "Eso corrompió los índices.",
+      "caption": [
+        "Eso corrompió los índices."
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "thinking",
+      "text": "Y postgrés se niega a arrancar.",
+      "caption": [
+        "Y postgrés se niega",
+        "a arrancar."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción A. borras eso y restauras limpio.",
+      "caption": [
+        "Opción A. borras eso",
+        "y restauras limpio."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Usas bácap y registros de transacciones.",
+      "caption": [
+        "Usas bácap y registros",
+        "de transacciones."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción B. fuerzas el arranque ignorando integridad.",
+      "caption": [
+        "Opción B. fuerzas el",
+        "arranque ignorando integridad."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Así salvas hasta el último registro.",
+      "caption": [
+        "Así salvas hasta el",
+        "último registro."
+      ]
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Tres.",
+      "caption": [
+        "Tres."
+      ],
+      "count": 3,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Dos.",
+      "caption": [
+        "Dos."
+      ],
+      "count": 2,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Uno.",
+      "caption": [
+        "Uno."
+      ],
+      "count": 1,
+      "bob": 1
+    },
+    {
+      "kind": "vote",
+      "pose": "thumbsup",
+      "text": "¿A o B?",
+      "caption": [
+        "¿A o B?"
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "frases de más de nueve palabras",
+    "logs sin respelar"
+  ]
+}

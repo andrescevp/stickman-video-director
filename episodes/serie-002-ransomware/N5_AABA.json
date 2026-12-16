@@ -1,0 +1,143 @@
+{
+  "id": "N5_AABA",
+  "series": "El Ransomware del Viernes",
+  "level": 5,
+  "route": "AABA",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "PEDIDOS RECUPERADOS",
+  "options": {
+    "A": "Pagar para comprar silencio",
+    "B": "Revisar logs de salida y no pagar"
+  },
+  "beats": [
+    {
+      "kind": "hook",
+      "pose": "panic",
+      "text": "Recuperaste casi todos los pedidos con los registros.",
+      "caption": [
+        "Recuperaste casi todos los",
+        "pedidos con los registros."
+      ],
+      "screen": [
+        "PEDIDOS RECUPERADOS"
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "shock",
+      "text": "Pero llega un correo del atacante.",
+      "caption": [
+        "Pero llega un correo",
+        "del atacante."
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "thinking",
+      "text": "Dice que tiene tu tabla de clientes.",
+      "caption": [
+        "Dice que tiene tu",
+        "tabla de clientes."
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "panic",
+      "text": "Pide dos bítcoins.",
+      "caption": [
+        "Pide dos bítcoins."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción A. pagas y cierras el viernes.",
+      "caption": [
+        "Opción A. pagas y",
+        "cierras el viernes."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Sin ruido.",
+      "caption": [
+        "Sin ruido."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción B. revisas el tráfico saliente.",
+      "caption": [
+        "Opción B. revisas el",
+        "tráfico saliente."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Antes de pagar nada.",
+      "caption": [
+        "Antes de pagar nada."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "defeat",
+      "text": "Y la tienda sigue cerrada mientras miras.",
+      "caption": [
+        "Y la tienda sigue",
+        "cerrada mientras miras."
+      ]
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Tres.",
+      "caption": [
+        "Tres."
+      ],
+      "count": 3,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Dos.",
+      "caption": [
+        "Dos."
+      ],
+      "count": 2,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Uno.",
+      "caption": [
+        "Uno."
+      ],
+      "count": 1,
+      "bob": 1
+    },
+    {
+      "kind": "vote",
+      "pose": "thumbsup",
+      "text": "¿A o B?",
+      "caption": [
+        "¿A o B?"
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "frases de más de 9 palabras",
+    "logs en inglés",
+    "bitcoins sin respelling",
+    "la opción B tiene 11 palabras"
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "id": "N5_BABB",
+  "series": "El Ransomware del Viernes",
+  "level": 5,
+  "route": "BABB",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "MIGRACION LIMPIA",
+  "options": {
+    "A": "Configurar backups inmutables antes de abrir",
+    "B": "Abrir ya y configurar backups el lunes"
+  },
+  "beats": [
+    {
+      "kind": "hook",
+      "pose": "panic",
+      "text": "Migraste los datos descifrados a un servidor limpio.",
+      "caption": [
+        "Migraste los datos descifrados",
+        "a un servidor limpio."
+      ],
+      "screen": [
+        "MIGRACION LIMPIA"
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "shock",
+      "text": "El servicio está listo.",
+      "caption": [
+        "El servicio está listo."
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "thinking",
+      "text": "Pero el báket de bácaps fue borrado.",
+      "caption": [
+        "Pero el báket de",
+        "bácaps fue borrado."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción A. tardas veinte minutos más.",
+      "caption": [
+        "Opción A. tardas veinte",
+        "minutos más."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Configuras copias inmutables antes de abrir tráfico.",
+      "caption": [
+        "Configuras copias inmutables antes",
+        "de abrir tráfico."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción B. abres ya para calmar al jefe.",
+      "caption": [
+        "Opción B. abres ya",
+        "para calmar al jefe."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Montas los bácaps el lunes.",
+      "caption": [
+        "Montas los bácaps el",
+        "lunes."
+      ]
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Tres.",
+      "caption": [
+        "Tres."
+      ],
+      "count": 3,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Dos.",
+      "caption": [
+        "Dos."
+      ],
+      "count": 2,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Uno.",
+      "caption": [
+        "Uno."
+      ],
+      "count": 1,
+      "bob": 1
+    },
+    {
+      "kind": "vote",
+      "pose": "thumbsup",
+      "text": "¿A o B?",
+      "caption": [
+        "¿A o B?"
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "frases de más de nueve palabras",
+    "backups y bucket sin respelar"
+  ]
+}

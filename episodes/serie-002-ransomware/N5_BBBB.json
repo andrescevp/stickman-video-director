@@ -1,0 +1,133 @@
+{
+  "id": "N5_BBBB",
+  "series": "El Ransomware del Viernes",
+  "level": 5,
+  "route": "BBBB",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "PUERTA TRASERA ELIMINADA",
+  "options": {
+    "A": "Lanzar ya con rotación total de claves",
+    "B": "Lanzar ya manteniendo tokens de usuarios"
+  },
+  "beats": [
+    {
+      "kind": "hook",
+      "pose": "panic",
+      "text": "Frenaste a tiempo.",
+      "caption": [
+        "Frenaste a tiempo."
+      ],
+      "screen": [
+        "PUERTA TRASERA ELIMINADA"
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "shock",
+      "text": "Cazaste la puerta trasera en la imagen base.",
+      "caption": [
+        "Cazaste la puerta trasera",
+        "en la imagen base."
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "thinking",
+      "text": "Reconstruiste limpio.",
+      "caption": [
+        "Reconstruiste limpio."
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "panic",
+      "text": "Ya puedes volver a abrir.",
+      "caption": [
+        "Ya puedes volver a",
+        "abrir."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción A. lanzas rotando secretos.",
+      "caption": [
+        "Opción A. lanzas rotando",
+        "secretos."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Cierras todas las sesiones previas.",
+      "caption": [
+        "Cierras todas las sesiones",
+        "previas."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción B. lanzas manteniendo las sesiones activas.",
+      "caption": [
+        "Opción B. lanzas manteniendo",
+        "las sesiones activas."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Los clientes no notan nada.",
+      "caption": [
+        "Los clientes no notan",
+        "nada."
+      ]
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Tres.",
+      "caption": [
+        "Tres."
+      ],
+      "count": 3,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Dos.",
+      "caption": [
+        "Dos."
+      ],
+      "count": 2,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Uno.",
+      "caption": [
+        "Uno."
+      ],
+      "count": 1,
+      "bob": 1
+    },
+    {
+      "kind": "vote",
+      "pose": "thumbsup",
+      "text": "¿A o B?",
+      "caption": [
+        "¿A o B?"
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "frases de más de nueve palabras",
+    "la opción B insinúa que es la fácil"
+  ]
+}

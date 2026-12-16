@@ -1,0 +1,61 @@
+{
+  "id": "F_ABBAB",
+  "series": "El Ransomware del Viernes",
+  "level": 6,
+  "route": "ABBAB",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "FINAL_CAOS_CONTROLADO",
+  "options": {
+    "A": "—",
+    "B": "—"
+  },
+  "beats": [
+    {
+      "kind": "reveal",
+      "pose": "thumbsup",
+      "text": "Perdiste seis horas reconstruyendo desde cero.",
+      "caption": [
+        "Perdiste seis horas reconstruyendo",
+        "desde cero."
+      ],
+      "screen": [
+        "FINAL_CAOS_CONTROLADO"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Fue el sábado de madrugada.",
+      "caption": [
+        "Fue el sábado de",
+        "madrugada."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Erradicaste el malguer de raíz.",
+      "caption": [
+        "Erradicaste el malguer de",
+        "raíz."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Agotado, con bronca, pero con trabajo.",
+      "caption": [
+        "Agotado, con bronca, pero",
+        "con trabajo."
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "primera frase de 15 palabras",
+    "malware sin adaptar para TTS"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "F_BAABA",
+  "series": "El Ransomware del Viernes",
+  "level": 6,
+  "route": "BAABA",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "GAME_OVER",
+  "options": {
+    "A": "—",
+    "B": "—"
+  },
+  "beats": [
+    {
+      "kind": "reveal",
+      "pose": "thumbsup",
+      "text": "Descifrar no limpia el virus.",
+      "caption": [
+        "Descifrar no limpia el",
+        "virus."
+      ],
+      "screen": [
+        "GAME_OVER"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Abriste producción sobre un sistema comprometido.",
+      "caption": [
+        "Abriste producción sobre un",
+        "sistema comprometido."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "La puerta trasera te cifró otra vez el lunes.",
+      "caption": [
+        "La puerta trasera te",
+        "cifró otra vez el"
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "segunda frase de más de nueve palabras",
+    "malware en inglés sin respelling"
+  ]
+}

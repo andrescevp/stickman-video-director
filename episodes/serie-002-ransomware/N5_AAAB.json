@@ -1,0 +1,142 @@
+{
+  "id": "N5_AAAB",
+  "series": "El Ransomware del Viernes",
+  "level": 5,
+  "route": "AAAB",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "WEB ONLINE (-24H)",
+  "options": {
+    "A": "Ocultar brecha y pagar",
+    "B": "Auditar tráfico y avisar clientes"
+  },
+  "beats": [
+    {
+      "kind": "hook",
+      "pose": "panic",
+      "text": "Volviste onlain con el bacap de ayer.",
+      "caption": [
+        "Volviste onlain con el",
+        "bacap de ayer."
+      ],
+      "screen": [
+        "WEB ONLINE (-24H)"
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "shock",
+      "text": "Entra un correo con una amenaza.",
+      "caption": [
+        "Entra un correo con",
+        "una amenaza."
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "thinking",
+      "text": "Publicarán datos de usuarios si no pagas dos bítcoins.",
+      "caption": [
+        "Publicarán datos de usuarios",
+        "si no pagas dos"
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción A. pagas en silencio.",
+      "caption": [
+        "Opción A. pagas en",
+        "silencio."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "El lunes no hay titulares.",
+      "caption": [
+        "El lunes no hay",
+        "titulares."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción B. no pagas.",
+      "caption": [
+        "Opción B. no pagas."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Auditas si salieron datos.",
+      "caption": [
+        "Auditas si salieron datos."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Notificas la brecha.",
+      "caption": [
+        "Notificas la brecha."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "defeat",
+      "text": "La empresa sigue parada dos días.",
+      "caption": [
+        "La empresa sigue parada",
+        "dos días."
+      ]
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Tres.",
+      "caption": [
+        "Tres."
+      ],
+      "count": 3,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Dos.",
+      "caption": [
+        "Dos."
+      ],
+      "count": 2,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Uno.",
+      "caption": [
+        "Uno."
+      ],
+      "count": 1,
+      "bob": 1
+    },
+    {
+      "kind": "vote",
+      "pose": "thumbsup",
+      "text": "¿A o B?",
+      "caption": [
+        "¿A o B?"
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "frases de más de 9 palabras",
+    "bitcoins y online sin respelling fonético",
+    "la opción B es demasiado larga"
+  ]
+}

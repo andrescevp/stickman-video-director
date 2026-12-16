@@ -1,0 +1,140 @@
+{
+  "id": "N5_ABBA",
+  "series": "El Ransomware del Viernes",
+  "level": 5,
+  "route": "ABBA",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "PERSISTENCIA ACTIVA",
+  "options": {
+    "A": "Negociar con el atacante",
+    "B": "Corte total y reconstrucción desde cero"
+  },
+  "beats": [
+    {
+      "kind": "hook",
+      "pose": "panic",
+      "text": "Borraste la tarea a mano.",
+      "caption": [
+        "Borraste la tarea a",
+        "mano."
+      ],
+      "screen": [
+        "PERSISTENCIA ACTIVA"
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "shock",
+      "text": "Volvió a aparecer en diez segundos.",
+      "caption": [
+        "Volvió a aparecer en",
+        "diez segundos."
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "thinking",
+      "text": "Empezó a recifrar la base de datos nueva.",
+      "caption": [
+        "Empezó a recifrar la",
+        "base de datos nueva."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción A. abres el correo del atacante.",
+      "caption": [
+        "Opción A. abres el",
+        "correo del atacante."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Negocias la clave.",
+      "caption": [
+        "Negocias la clave."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Puedes tener los datos hoy.",
+      "caption": [
+        "Puedes tener los datos",
+        "hoy."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción B. tiras abajo la infraestructura.",
+      "caption": [
+        "Opción B. tiras abajo",
+        "la infraestructura."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Tardas la noche entera.",
+      "caption": [
+        "Tardas la noche entera."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Empiezas una reconstrucción limpia.",
+      "caption": [
+        "Empiezas una reconstrucción limpia."
+      ]
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Tres.",
+      "caption": [
+        "Tres."
+      ],
+      "count": 3,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Dos.",
+      "caption": [
+        "Dos."
+      ],
+      "count": 2,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Uno.",
+      "caption": [
+        "Uno."
+      ],
+      "count": 1,
+      "bob": 1
+    },
+    {
+      "kind": "vote",
+      "pose": "thumbsup",
+      "text": "¿A o B?",
+      "caption": [
+        "¿A o B?"
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "frases de más de 9 palabras"
+  ]
+}

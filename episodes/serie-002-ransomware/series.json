@@ -1,0 +1,746 @@
+{
+  "series": "El Ransomware del Viernes",
+  "format": "SERIE",
+  "levels": 5,
+  "language": "es-ES",
+  "voice": {
+    "name": "es-ES-AlvaroNeural",
+    "rate": "+18%",
+    "measured_wps": 2.23
+  },
+  "counts": {
+    "decision_nodes": 31,
+    "endings": 32,
+    "total": 63
+  },
+  "outcomes": {
+    "FINAL_CAOS_CONTROLADO": 6,
+    "FINAL_LEYENDA": 3,
+    "FINAL_SUPERVIVENCIA": 7,
+    "GAME_OVER": 16
+  },
+  "nodes": [
+    {
+      "id": "N1",
+      "label": "NIVEL 1 | INICIO",
+      "level": 1,
+      "route": "",
+      "screen": "ALERTA: *.locked | DISCO 98%",
+      "options": {
+        "A": "shutdown -h now",
+        "B": "ip link set eth0 down"
+      },
+      "narration": "Viernes, siete y cuarto de la tarde. Entras a producción y ves los archivos renombrándose a punto locked delante de tus ojos. Tienes diez segundos antes de que cifre todo. Opción A, apagas el servidor en seco para congelar el disco al instante. Opción B, cortas la tarjeta de red pero dejas la máquina encendida. Vota A o B para la parte dos.",
+      "words": 63,
+      "seconds": 28.3,
+      "A": "N2_A",
+      "B": "N2_B"
+    },
+    {
+      "id": "N2_A",
+      "label": "RUTA A | NIVEL 2",
+      "level": 2,
+      "route": "A",
+      "screen": "RAM PERDIDA | ALERTA BACKUP-01",
+      "options": {
+        "A": "Restaurar en nodo nuevo ya",
+        "B": "Revocar IAM y aislar subred"
+      },
+      "narration": "Elegiste A. Apagaste el servidor en seco, pero el ataque ya saltó al nodo de backups y la web está caída. Opción A, levantas un servidor limpio en la misma red y restauras ya para volver a facturar. Opción B, dejas la web caída más tiempo y revocas primero todas las claves de acceso en la nube. ¿A o B? Comenta para el nivel tres.",
+      "words": 65,
+      "seconds": 29.1,
+      "A": "N3_AA",
+      "B": "N3_AB"
+    },
+    {
+      "id": "N2_B",
+      "label": "RUTA B | NIVEL 2",
+      "level": 2,
+      "route": "B",
+      "screen": "RED CORTADA | PROCESO ACTIVO EN RAM",
+      "options": {
+        "A": "Volcar memoria RAM (dump)",
+        "B": "Revocar claves IAM en la nube"
+      },
+      "narration": "Elegiste B. Cortaste la red y frenaste el salto a otros servidores, pero el ransomware sigue vivo en memoria y tiene tus claves de la nube. Opción A, vuelcas la memoria RAM ahora mismo para intentar cazar la clave de descifrado. Opción B, corres al panel de la nube a revocar todas las credenciales antes de tocar el disco. ¿A o B? Vota para el nivel tres.",
+      "words": 67,
+      "seconds": 30.0,
+      "A": "N3_BA",
+      "B": "N3_BB"
+    },
+    {
+      "id": "N3_AA",
+      "label": "RUTA A->A | NIVEL 3",
+      "level": 3,
+      "route": "AA",
+      "screen": "NODO NUEVO INFECTADO | DOCKER ROOT",
+      "options": {
+        "A": "Matar contenedor y redeploy",
+        "B": "Apagar toda la VPC y auditar"
+      },
+      "narration": "Elegiste A. Restauraste el backup en la misma red y en tres minutos el atacante volvió a entrar por un contenedor Docker con permisos de root. Opción A, matas ese contenedor y haces redeploy limpio del código para recuperar tráfico. Opción B, apagas toda la red privada de golpe y dejas la empresa a cero para auditar. ¿A o B?",
+      "words": 60,
+      "seconds": 26.9,
+      "A": "N4_AAA",
+      "B": "N4_AAB"
+    },
+    {
+      "id": "N3_AB",
+      "label": "RUTA A->B | NIVEL 3",
+      "level": 3,
+      "route": "AB",
+      "screen": "IAM REVOCADO | BACKUP PARCIAL",
+      "options": {
+        "A": "Reconstruir imagen desde cero",
+        "B": "Parchear la imagen actual"
+      },
+      "narration": "Elegiste B. Revocaste las claves y frenaste al atacante, pero encuentras una puerta trasera oculta en tu imagen Docker de producción. Opción A, tiras la imagen a la basura y compilas todo desde cero sin permisos de root. Opción B, eliminas el script malicioso dentro de la imagen actual para volver online en cinco minutos. ¿A o B?",
+      "words": 58,
+      "seconds": 26.0,
+      "A": "N4_ABA",
+      "B": "N4_ABB"
+    },
+    {
+      "id": "N3_BA",
+      "label": "RUTA B->A | NIVEL 3",
+      "level": 3,
+      "route": "BA",
+      "screen": "DUMP RAM OK | ALERTA BUCKET S3",
+      "options": {
+        "A": "Bloquear bucket y rotar claves",
+        "B": "Seguir analizando el volcado"
+      },
+      "narration": "Elegiste A. Conseguiste volcar la memoria RAM intacta, pero en esos dos minutos el atacante usó tus claves de la nube para entrar al bucket de backups. Opción A, bloqueas el bucket y rotas todas las claves de inmediato. Opción B, priorizas sacar la clave de descifrado de la RAM para salvar el servidor principal primero. ¿A o B?",
+      "words": 59,
+      "seconds": 26.5,
+      "A": "N4_BAA",
+      "B": "N4_BAB"
+    },
+    {
+      "id": "N3_BB",
+      "label": "RUTA B->B | NIVEL 3",
+      "level": 3,
+      "route": "BB",
+      "screen": "IAM SEGURO | DOCKER COMPROMETIDO",
+      "options": {
+        "A": "Congelar imagen y usuario non-root",
+        "B": "Redeploy rápido sobre la misma base"
+      },
+      "narration": "Elegiste B. Las claves están revocadas y los backups a salvo, pero detectas el contenedor Docker por donde entraron corriendo como root. Opción A, congelas la imagen para forense y levantas una nueva con usuario sin privilegios. Opción B, lanzas un redeploy limpio encima de la imagen base para reabrir el servicio ya. ¿A o B?",
+      "words": 56,
+      "seconds": 25.1,
+      "A": "N4_BBA",
+      "B": "N4_BBB"
+    },
+    {
+      "id": "N4_AAA",
+      "label": "RUTA A->A->A | NIVEL 4",
+      "level": 4,
+      "route": "AAA",
+      "screen": "BASE DE DATOS CORRUPTA | 400 PEDIDOS",
+      "options": {
+        "A": "Copiar archivos físicos de disco",
+        "B": "Restaurar backup de hace 24h"
+      },
+      "narration": "Elegiste A. Hiciste redeploy, pero el volumen compartido seguía tocado y la base de datos no arranca. Faltan cuatrocientos pedidos de hoy. Opción A, copias los archivos físicos de Postgres desde el disco infectado para intentar rescatarlos. Opción B, asumes la pérdida del día y restauras el último backup frío de ayer. ¿A o B?",
+      "words": 55,
+      "seconds": 24.7,
+      "A": "N5_AAAA",
+      "B": "N5_AAAB"
+    },
+    {
+      "id": "N4_AAB",
+      "label": "RUTA A->A->B | NIVEL 4",
+      "level": 4,
+      "route": "AAB",
+      "screen": "VPC AISLADA | LOGS WAL INTACTOS",
+      "options": {
+        "A": "Aplicar recuperación punto en el tiempo",
+        "B": "Subir solo el backup base limpio"
+      },
+      "narration": "Elegiste B. Apagaste toda la red y frenaste el desastre. Tienes el backup de las seis y los logs de transacciones hasta un minuto antes del ataque. Opción A, lanzas una recuperación punto en el tiempo con esos logs para rescatar los pedidos. Opción B, subes solo el backup base limpio para no arriesgarte a reinyectar nada. ¿A o B?",
+      "words": 60,
+      "seconds": 26.9,
+      "A": "N5_AABA",
+      "B": "N5_AABB"
+    },
+    {
+      "id": "N4_ABA",
+      "label": "RUTA A->B->A | NIVEL 4",
+      "level": 4,
+      "route": "ABA",
+      "screen": "IMAGEN LIMPIA | 20 MIN PERDIDOS",
+      "options": {
+        "A": "Reconstruir pedidos con logs WAL",
+        "B": "Importar tablas desde disco viejo"
+      },
+      "narration": "Elegiste A. Tu contenedor nuevo es limpio y seguro, pero el backup sano tiene veinte minutos de retraso. Opción A, aplicas los logs de transacciones frenando diez segundos antes del cifrado. Opción B, montas el disco viejo en solo lectura e importas directamente las tablas nuevas. ¿A o B?",
+      "words": 49,
+      "seconds": 22.0,
+      "A": "N5_ABAA",
+      "B": "N5_ABAB"
+    },
+    {
+      "id": "N4_ABB",
+      "label": "RUTA A->B->B | NIVEL 4",
+      "level": 4,
+      "route": "ABB",
+      "screen": "PARCHE APLICADO | CRON SOSPECHOSO",
+      "options": {
+        "A": "Ignorar cron y restaurar BD",
+        "B": "Destruir nodo y empezar limpio"
+      },
+      "narration": "Elegiste B. Parcheaste la imagen y casi estás online, pero al revisar procesos ves una tarea programada desconocida ejecutándose cada minuto. Opción A, la borras a mano y sigues restaurando la base de datos para no retrasar más. Opción B, destruyes todo el nodo otra vez y arrancas en una máquina recién creada. ¿A o B?",
+      "words": 56,
+      "seconds": 25.1,
+      "A": "N5_ABBA",
+      "B": "N5_ABBB"
+    },
+    {
+      "id": "N4_BAA",
+      "label": "RUTA B->A->A | NIVEL 4",
+      "level": 4,
+      "route": "BAA",
+      "screen": "BUCKET CERRADO | OBJECT LOCK ACTIVO",
+      "options": {
+        "A": "Usar copia inmutable + logs WAL",
+        "B": "Usar clave de RAM en disco cifrado"
+      },
+      "narration": "Elegiste A. Cerraste el bucket a tiempo y la copia inmutable resistió intacta, y además tienes el volcado de RAM. Opción A, restauras desde la copia inmutable más los logs de transacciones. Opción B, intentas descifrar el disco original con la RAM para no perder ni un segundo de datos. ¿A o B?",
+      "words": 53,
+      "seconds": 23.8,
+      "A": "N5_BAAA",
+      "B": "N5_BAAB"
+    },
+    {
+      "id": "N4_BAB",
+      "label": "RUTA B->A->B | NIVEL 4",
+      "level": 4,
+      "route": "BAB",
+      "screen": "CLAVE RAM HALLADA | BACKUPS BORRADOS",
+      "options": {
+        "A": "Descifrar y seguir en el mismo servidor",
+        "B": "Descifrar solo datos y migrar a nodo nuevo"
+      },
+      "narration": "Elegiste B. Encontraste la clave en la RAM, pero mientras tanto el atacante borró el bucket de backups en la nube. Tu única copia es el disco cifrado. Opción A, descifras el servidor y reabres tráfico ahí mismo. Opción B, descifras solo la base de datos y la migras a un servidor nuevo desde cero. ¿A o B?",
+      "words": 58,
+      "seconds": 26.0,
+      "A": "N5_BABA",
+      "B": "N5_BABB"
+    },
+    {
+      "id": "N4_BBA",
+      "label": "RUTA B->B->A | NIVEL 4",
+      "level": 4,
+      "route": "BBA",
+      "screen": "ENTORNO LIMPIO | BACKUP + WAL OK",
+      "options": {
+        "A": "Restauración punto en el tiempo (PITR)",
+        "B": "Copiar archivos desde el disco viejo"
+      },
+      "narration": "Elegiste A. Tienes el entorno blindado sin permisos de root y el backup sano de hace veinte minutos. Opción A, restauras el backup y aplicas los logs de transacciones justo hasta antes del ataque. Opción B, copias los archivos de datos del servidor antiguo para ir más rápido. ¿A o B?",
+      "words": 51,
+      "seconds": 22.9,
+      "A": "N5_BBAA",
+      "B": "N5_BBAB"
+    },
+    {
+      "id": "N4_BBB",
+      "label": "RUTA B->B->B | NIVEL 4",
+      "level": 4,
+      "route": "BBB",
+      "screen": "REDEPLOY LISTO | PUERTA TRASERA VIVA",
+      "options": {
+        "A": "Abrir tráfico y monitorizar",
+        "B": "Frenar lanzamiento y revisar imagen base"
+      },
+      "narration": "Elegiste B. Hiciste redeploy sobre la misma imagen base y la web ya responde en pruebas, pero ves una conexión saliente rara hacia una IP desconocida. Opción A, abres el tráfico de clientes ya y la bloqueas luego en el firewall. Opción B, frenas todo antes de abrir y auditas la imagen base completa. ¿A o B?",
+      "words": 57,
+      "seconds": 25.6,
+      "A": "N5_BBBA",
+      "B": "N5_BBBB"
+    },
+    {
+      "id": "N5_AAAA",
+      "label": "RUTA A->A->A->A | NIVEL 5",
+      "level": 5,
+      "route": "AAAA",
+      "screen": "BD ROTA | EMAIL: PAGA 2 BTC",
+      "options": {
+        "A": "Pagar rescate en secreto",
+        "B": "No pagar y declarar incidente"
+      },
+      "narration": "Elegiste A. Los archivos físicos estaban corruptos y la base de datos no levanta. Encima llega un correo pidiendo dos bitcoins por la clave. Opción A, convences a dirección de pagar para intentar rescatar el día. Opción B, te niegas a pagar y activas el protocolo legal de incidente. Última decisión: ¿A o B?",
+      "words": 54,
+      "seconds": 24.2,
+      "A": "F_AAAAA",
+      "B": "F_AAAAB"
+    },
+    {
+      "id": "N5_AAAB",
+      "label": "RUTA A->A->A->B | NIVEL 5",
+      "level": 5,
+      "route": "AAAB",
+      "screen": "WEB ONLINE (-24H) | EXTORSION 2 BTC",
+      "options": {
+        "A": "Ocultar brecha y pagar",
+        "B": "Auditar tráfico y avisar clientes"
+      },
+      "narration": "Elegiste B. Volviste online con el backup de ayer, pero entra un correo amenazando con publicar los datos de usuarios si no pagas dos bitcoins. Opción A, pagas en silencio para evitar el escándalo. Opción B, no pagas, auditas si realmente salieron datos y notificas la brecha. ¿A o B?",
+      "words": 50,
+      "seconds": 22.4,
+      "A": "F_AAABA",
+      "B": "F_AAABB"
+    },
+    {
+      "id": "N5_AABA",
+      "label": "RUTA A->A->B->A | NIVEL 5",
+      "level": 5,
+      "route": "AABA",
+      "screen": "PEDIDOS RECUPERADOS | EXTORSION",
+      "options": {
+        "A": "Pagar para comprar silencio",
+        "B": "Revisar logs de salida y no pagar"
+      },
+      "narration": "Elegiste A. Recuperaste casi todos los pedidos con los logs, pero el atacante manda un correo diciendo que tiene tu tabla de clientes y pide dos bitcoins. Opción A, pagas para cerrar el viernes sin titulares. Opción B, revisas los logs de tráfico saliente antes de soltar un euro. ¿A o B?",
+      "words": 52,
+      "seconds": 23.3,
+      "A": "F_AABAA",
+      "B": "F_AABAB"
+    },
+    {
+      "id": "N5_AABB",
+      "label": "RUTA A->A->B->B | NIVEL 5",
+      "level": 5,
+      "route": "AABB",
+      "screen": "BACKUP BASE OK | SESIONES ACTIVAS",
+      "options": {
+        "A": "Dejar sesiones abiertas para no molestar",
+        "B": "Invalidar todos los tokens y contraseñas"
+      },
+      "narration": "Elegiste B. El backup base funciona y la tienda vuelve a vender, aunque perdiste los últimos pedidos. Ahora toca reabrir acceso a usuarios. Opción A, dejas las sesiones abiertas para no provocar más quejas hoy. Opción B, cierras todas las sesiones y fuerzas cambio de contraseñas al instante. ¿A o B?",
+      "words": 51,
+      "seconds": 22.9,
+      "A": "F_AABBA",
+      "B": "F_AABBB"
+    },
+    {
+      "id": "N5_ABAA",
+      "label": "RUTA A->B->A->A | NIVEL 5",
+      "level": 5,
+      "route": "ABAA",
+      "screen": "SISTEMA ESTABLE | EMAIL EXTORSION",
+      "options": {
+        "A": "Pagar 2 BTC en una hora",
+        "B": "Auditar egress y activar protocolo"
+      },
+      "narration": "Elegiste A. Recuperaste los pedidos y el entorno está limpio, pero llega el chantaje: dos bitcoins o publican la base de datos. Opción A, pagas para evitar la crisis de reputación. Opción B, no pagas, auditas el tráfico saliente y activas el protocolo legal. ¿A o B?",
+      "words": 47,
+      "seconds": 21.1,
+      "A": "F_ABAAA",
+      "B": "F_ABAAB"
+    },
+    {
+      "id": "N5_ABAB",
+      "label": "RUTA A->B->A->B | NIVEL 5",
+      "level": 5,
+      "route": "ABAB",
+      "screen": "TABLAS DAÑADAS | PICO DE ERRORES",
+      "options": {
+        "A": "Forzar reparación en producción",
+        "B": "Volver al backup limpio y asumir 20 min"
+      },
+      "narration": "Elegiste B. Al importar desde el disco viejo entraron páginas corruptas y la base de datos escupe errores cinco cientos. Opción A, ejecutas herramientas de reparación directamente en producción. Opción B, tiras todo atrás, vuelves al backup limpio y asumes veinte minutos perdidos. ¿A o B?",
+      "words": 46,
+      "seconds": 20.6,
+      "A": "F_ABABA",
+      "B": "F_ABABB"
+    },
+    {
+      "id": "N5_ABBA",
+      "label": "RUTA A->B->B->A | NIVEL 5",
+      "level": 5,
+      "route": "ABBA",
+      "screen": "PERSISTENCIA ACTIVA | RE-CIFRADO",
+      "options": {
+        "A": "Negociar con el atacante",
+        "B": "Corte total y reconstrucción desde cero"
+      },
+      "narration": "Elegiste A. Borraste la tarea a mano, pero volvió a aparecer en diez segundos y empezó a recifrar la base de datos nueva. Opción A, abres el correo del atacante para negociar la clave. Opción B, tiras abajo toda la infraestructura y empiezas una reconstrucción limpia. ¿A o B?",
+      "words": 49,
+      "seconds": 22.0,
+      "A": "F_ABBAA",
+      "B": "F_ABBAB"
+    },
+    {
+      "id": "N5_ABBB",
+      "label": "RUTA A->B->B->B | NIVEL 5",
+      "level": 5,
+      "route": "ABBB",
+      "screen": "NODO NUEVO OK | EMAIL CHANTAJE",
+      "options": {
+        "A": "Pagar por miedo a fuga",
+        "B": "Comprobar firewall y denunciar"
+      },
+      "narration": "Elegiste B. Destruir el nodo te salvó de la puerta trasera y ya estás operativo, pero llega la amenaza de publicar datos si no pagas. Opción A, pagas por si acaso robaron algo en el primer minuto. Opción B, revisas los logs del firewall y denuncias sin pagar. ¿A o B?",
+      "words": 51,
+      "seconds": 22.9,
+      "A": "F_ABBBA",
+      "B": "F_ABBBB"
+    },
+    {
+      "id": "N5_BAAA",
+      "label": "RUTA B->A->A->A | NIVEL 5",
+      "level": 5,
+      "route": "BAAA",
+      "screen": "TODO RECUPERADO | EMAIL: 2 BTC",
+      "options": {
+        "A": "Pagar para evitar escándalo",
+        "B": "Verificar tráfico saliente y rechazar"
+      },
+      "narration": "Elegiste A. La copia inmutable y los logs te devolvieron todo intacto, pero entra un correo pidiendo dos bitcoins por no filtrar usuarios. Opción A, pagas en secreto y cierras el portátil. Opción B, rechazas el pago y verificas en los logs si realmente lograron sacar un solo byte. ¿A o B?",
+      "words": 52,
+      "seconds": 23.3,
+      "A": "F_BAAAA",
+      "B": "F_BAAAB"
+    },
+    {
+      "id": "N5_BAAB",
+      "label": "RUTA B->A->A->B | NIVEL 5",
+      "level": 5,
+      "route": "BAAB",
+      "screen": "DISCO DESCIFRADO | RASTRO MALWARE",
+      "options": {
+        "A": "Abrir producción en ese mismo disco",
+        "B": "Exportar solo SQL a máquina virgen"
+      },
+      "narration": "Elegiste B. Lograste descifrar el disco con la clave de la RAM, pero el sistema operativo sigue siendo el que tocó el atacante. Opción A, abres producción ahí mismo para ahorrar dos horas. Opción B, haces un volcado lógico en ese-cu-ele y lo cargas en una máquina virgen. ¿A o B?",
+      "words": 51,
+      "seconds": 22.9,
+      "A": "F_BAABA",
+      "B": "F_BAABB"
+    },
+    {
+      "id": "N5_BABA",
+      "label": "RUTA B->A->B->A | NIVEL 5",
+      "level": 5,
+      "route": "BABA",
+      "screen": "ONLINE EN DISCO VIEJO | ALERTA SALIDA",
+      "options": {
+        "A": "Cerrar puerto y seguir operando",
+        "B": "Tirar el servidor y migrar datos"
+      },
+      "narration": "Elegiste A. Descifraste y abriste en el mismo servidor, pero el monitor de red detecta tráfico cifrado saliendo hacia Rusia cada treinta segundos. Opción A, bloqueas esa IP en el firewall y sigues vendiendo. Opción B, tiras el servidor al instante y migras los datos a un entorno nuevo. ¿A o B?",
+      "words": 52,
+      "seconds": 23.3,
+      "A": "F_BABAA",
+      "B": "F_BABAB"
+    },
+    {
+      "id": "N5_BABB",
+      "label": "RUTA B->A->B->B | NIVEL 5",
+      "level": 5,
+      "route": "BABB",
+      "screen": "MIGRACION LIMPIA | SIN BACKUPS PREVIOS",
+      "options": {
+        "A": "Configurar backups inmutables antes de abrir",
+        "B": "Abrir ya y configurar backups el lunes"
+      },
+      "narration": "Elegiste B. Migraste los datos descifrados a un servidor limpio y el servicio está listo, pero recuerdas que el bucket de backups fue borrado. Opción A, tardas veinte minutos más y configuras copias inmutables antes de abrir tráfico. Opción B, abres ya para calmar al jefe y montas backups el lunes. ¿A o B?",
+      "words": 54,
+      "seconds": 24.2,
+      "A": "F_BABBA",
+      "B": "F_BABBB"
+    },
+    {
+      "id": "N5_BBAA",
+      "label": "RUTA B->B->A->A | NIVEL 5",
+      "level": 5,
+      "route": "BBAA",
+      "screen": "PRODUCCION 100% | EMAIL: 2 BTC",
+      "options": {
+        "A": "Pagar en secreto",
+        "B": "Auditar logs de salida y protocolo legal"
+      },
+      "narration": "Elegiste A. Producción está al cien por cien y recuperaste los pedidos, pero llega el correo: paga dos bitcoins en una hora o publicamos tus usuarios. Opción A, pagas en secreto para acabar el viernes tranquilo. Opción B, no pagas, auditas el tráfico saliente y activas el protocolo legal. ¿A o B?",
+      "words": 52,
+      "seconds": 23.3,
+      "A": "F_BBAAA",
+      "B": "F_BBAAB"
+    },
+    {
+      "id": "N5_BBAB",
+      "label": "RUTA B->B->A->B | NIVEL 5",
+      "level": 5,
+      "route": "BBAB",
+      "screen": "ARCHIVOS CORRUPTOS | ERROR ARRANQUE",
+      "options": {
+        "A": "Revertir y aplicar backup + WAL",
+        "B": "Editar binarios de Postgres a mano"
+      },
+      "narration": "Elegiste B. Copiar archivos físicos del disco viejo corrompió los índices y Postgres se niega a arrancar. Opción A, borras eso y haces la restauración limpia con backup y logs de transacciones. Opción B, fuerzas el arranque ignorando integridad para salvar hasta el último registro. ¿A o B?",
+      "words": 48,
+      "seconds": 21.5,
+      "A": "F_BBABA",
+      "B": "F_BBABB"
+    },
+    {
+      "id": "N5_BBBA",
+      "label": "RUTA B->B->B->A | NIVEL 5",
+      "level": 5,
+      "route": "BBBA",
+      "screen": "TRAFICO ABIERTO | FUGA DE DATOS",
+      "options": {
+        "A": "Bloquear IP y ocultar lo ocurrido",
+        "B": "Bajar producción y declarar brecha"
+      },
+      "narration": "Elegiste A. Abriste el tráfico con la puerta trasera viva y en diez minutos el atacante descargó cincuenta mil filas de clientes. Opción A, bloqueas la IP y lo tapas para salvar tu puesto. Opción B, bajas producción, cierras la brecha y avisas a legal de inmediato. ¿A o B?",
+      "words": 50,
+      "seconds": 22.4,
+      "A": "F_BBBAA",
+      "B": "F_BBBAB"
+    },
+    {
+      "id": "N5_BBBB",
+      "label": "RUTA B->B->B->B | NIVEL 5",
+      "level": 5,
+      "route": "BBBB",
+      "screen": "PUERTA TRASERA ELIMINADA | LISTO",
+      "options": {
+        "A": "Lanzar ya con rotación total de claves",
+        "B": "Lanzar ya manteniendo tokens de usuarios"
+      },
+      "narration": "Elegiste B. Frenar a tiempo te permitió cazar la puerta trasera en la imagen base y reconstruir limpio. Ya puedes volver a abrir. Opción A, lanzas rotando secretos y cerrando todas las sesiones previas. Opción B, lanzas manteniendo las sesiones activas para que los clientes no noten nada. ¿A o B?",
+      "words": 51,
+      "seconds": 22.9,
+      "A": "F_BBBBA",
+      "B": "F_BBBBB"
+    }
+  ],
+  "endings": [
+    {
+      "id": "F_AAAAA",
+      "outcome": "GAME_OVER",
+      "narration": "Elegiste pagar tras perder la base de datos. Te mandan una clave que no funciona, la empresa pierde los datos y el lunes te despiden por encubrimiento. Nunca pagues un rescate sin garantía ni backups.",
+      "words": 35,
+      "seconds": 15.7
+    },
+    {
+      "id": "F_AAAAB",
+      "outcome": "FINAL_CAOS_CONTROLADO",
+      "narration": "No pagaste y declaraste el incidente. Perdiste los pedidos del día por no aislar a tiempo, pero evitaste una multa millonaria y conservas el puesto tras un post-mortem durísimo.",
+      "words": 29,
+      "seconds": 13.0
+    },
+    {
+      "id": "F_AAABA",
+      "outcome": "GAME_OVER",
+      "narration": "Pagaste en silencio y al mes siguiente te vuelven a extorsionar con la misma copia. Cuando sale en prensa, la multa por ocultar la brecha hunde a la empresa.",
+      "words": 29,
+      "seconds": 13.0
+    },
+    {
+      "id": "F_AAABB",
+      "outcome": "FINAL_CAOS_CONTROLADO",
+      "narration": "Auditaste el tráfico y avisaste a tiempo. Perdiste veinticuatro horas de pedidos por el caos inicial, pero tu transparencia al final evitó la sanción legal. Sobrevives por los pelos.",
+      "words": 29,
+      "seconds": 13.0
+    },
+    {
+      "id": "F_AABAA",
+      "outcome": "GAME_OVER",
+      "narration": "Tenías todo recuperado y decidiste pagar por miedo. Te estafan dos bitcoins y además auditoría descubre el pago oculto. Regla de oro: jamás negocies sin verificar si hubo fuga.",
+      "words": 29,
+      "seconds": 13.0
+    },
+    {
+      "id": "F_AABAB",
+      "outcome": "FINAL_SUPERVIVENCIA",
+      "narration": "Revisaste los logs de salida y viste que solo salieron unos pocos kilobytes. Era un farol. Salvas los pedidos, ahorras dos bitcoins y el lunes te felicitan.",
+      "words": 27,
+      "seconds": 12.1
+    },
+    {
+      "id": "F_AABBA",
+      "outcome": "GAME_OVER",
+      "narration": "Dejaste las sesiones abiertas y el atacante reutilizó un token de administrador robado el viernes. El domingo por la noche vuelven a vaciar la tienda.",
+      "words": 25,
+      "seconds": 11.2
+    },
+    {
+      "id": "F_AABBB",
+      "outcome": "FINAL_SUPERVIVENCIA",
+      "narration": "Invalidaste todas las sesiones y contraseñas. Hubo quejas cinco minutos, pero cortaste cualquier acceso residual y salvaste la compañía.",
+      "words": 19,
+      "seconds": 8.5
+    },
+    {
+      "id": "F_ABAAA",
+      "outcome": "GAME_OVER",
+      "narration": "Hiciste casi todo bien y tropezaste en el último metro: pagar dos bitcoins financia al atacante y ocultar la brecha te cuesta el puesto.",
+      "words": 24,
+      "seconds": 10.8
+    },
+    {
+      "id": "F_ABAAB",
+      "outcome": "FINAL_SUPERVIVENCIA",
+      "narration": "No pagaste, auditaste el tráfico y confirmaste que no hubo exfiltración masiva. Recuperaste los veinte minutos de pedidos y cerraste el viernes como un héroe.",
+      "words": 25,
+      "seconds": 11.2
+    },
+    {
+      "id": "F_ABABA",
+      "outcome": "GAME_OVER",
+      "narration": "Forzar reparaciones en caliente sobre tablas corruptas destrozó la consistencia de saldos y facturas. Toca cerrar la tienda todo el fin de semana.",
+      "words": 23,
+      "seconds": 10.3
+    },
+    {
+      "id": "F_ABABB",
+      "outcome": "FINAL_CAOS_CONTROLADO",
+      "narration": "Asumir esos veinte minutos perdidos fue duro, pero volviste a un estado sano y consistente sin arrastrar basura del servidor infectado. Sobrevives.",
+      "words": 22,
+      "seconds": 9.9
+    },
+    {
+      "id": "F_ABBAA",
+      "outcome": "GAME_OVER",
+      "narration": "Negociaste mientras la puerta trasera seguía cifrando tus servidores nuevos. Pagar dos veces por no reconstruir limpio es el peor final posible.",
+      "words": 22,
+      "seconds": 9.9
+    },
+    {
+      "id": "F_ABBAB",
+      "outcome": "FINAL_CAOS_CONTROLADO",
+      "narration": "Perdiste seis horas reconstruyendo desde cero el sábado de madrugada, pero erradicaste el malware de raíz. Agotado, con bronca, pero con trabajo.",
+      "words": 22,
+      "seconds": 9.9
+    },
+    {
+      "id": "F_ABBBA",
+      "outcome": "GAME_OVER",
+      "narration": "Destruiste el nodo a tiempo y aun así pagaste por pánico. Los logs luego demuestran que nunca se llevaron nada: regalaste dos bitcoins gratis.",
+      "words": 24,
+      "seconds": 10.8
+    },
+    {
+      "id": "F_ABBBB",
+      "outcome": "FINAL_SUPERVIVENCIA",
+      "narration": "El firewall confirmó que nadie extrajo datos antes del corte. Denunciaste, no pagaste y recuperaste producción. Sobreviviste al viernes.",
+      "words": 19,
+      "seconds": 8.5
+    },
+    {
+      "id": "F_BAAAA",
+      "outcome": "GAME_OVER",
+      "narration": "Salvaste la RAM, los backups y los pedidos... y regalaste dos bitcoins a un farol. Nunca pagues sin revisar los logs de tráfico saliente.",
+      "words": 24,
+      "seconds": 10.8
+    },
+    {
+      "id": "F_BAAAB",
+      "outcome": "FINAL_LEYENDA",
+      "narration": "Cortaste la red en el segundo uno, protegiste las copias inmutables, recuperaste los pedidos y desmontaste el farol con los logs. Nivel Senior desbloqueado.",
+      "words": 24,
+      "seconds": 10.8
+    },
+    {
+      "id": "F_BAABA",
+      "outcome": "GAME_OVER",
+      "narration": "Descifrar no limpia el malware. Abrir producción en un sistema operativo comprometido te dejó una puerta trasera que te volvió a cifrar el lunes.",
+      "words": 24,
+      "seconds": 10.8
+    },
+    {
+      "id": "F_BAABB",
+      "outcome": "FINAL_SUPERVIVENCIA",
+      "narration": "Exportar solo el volcado lógico en ese-cu-ele a una máquina virgen salvó todos los datos sin arrastrar ni un archivo infectado. Jugada maestra.",
+      "words": 23,
+      "seconds": 10.3
+    },
+    {
+      "id": "F_BABAA",
+      "outcome": "GAME_OVER",
+      "narration": "Bloquear una IP no sirve de nada: el malware rotó de servidor de control en diez segundos y te robó la base de datos entera.",
+      "words": 25,
+      "seconds": 11.2
+    },
+    {
+      "id": "F_BABAB",
+      "outcome": "FINAL_CAOS_CONTROLADO",
+      "narration": "Tiraste el servidor justo a tiempo antes de que sacaran datos críticos. Perdiste la noche migrando a limpio, pero salvaste la empresa.",
+      "words": 22,
+      "seconds": 9.9
+    },
+    {
+      "id": "F_BABBA",
+      "outcome": "FINAL_SUPERVIVENCIA",
+      "narration": "Esos veinte minutos extra montando copias inmutables fueron oro puro. Abres protegido, con los datos íntegros y sin volver a vivir esta pesadilla.",
+      "words": 23,
+      "seconds": 10.3
+    },
+    {
+      "id": "F_BABBB",
+      "outcome": "GAME_OVER",
+      "narration": "Abriste sin backups pensando en el lunes. El sábado falla un disco del nuevo servidor y pierdes todo definitivamente. Sin copias no hay producción.",
+      "words": 24,
+      "seconds": 10.8
+    },
+    {
+      "id": "F_BBAAA",
+      "outcome": "GAME_OVER",
+      "narration": "Hiciste una respuesta impecable en cuatro niveles y caíste en la trampa final: pagaste a un atacante que no tenía tus datos.",
+      "words": 22,
+      "seconds": 9.9
+    },
+    {
+      "id": "F_BBAAB",
+      "outcome": "FINAL_LEYENDA",
+      "narration": "Aislamiento inmediato, claves revocadas, contenedor sin root, recuperación punto en el tiempo y cero euros pagados a un farol. Ascenso directo a arquitecto.",
+      "words": 23,
+      "seconds": 10.3
+    },
+    {
+      "id": "F_BBABA",
+      "outcome": "FINAL_SUPERVIVENCIA",
+      "narration": "Corregiste el error a tiempo: tiraste los archivos corruptos y restauraste con backup y logs de transacciones. Producción estable y puesto a salvo.",
+      "words": 23,
+      "seconds": 10.3
+    },
+    {
+      "id": "F_BBABB",
+      "outcome": "GAME_OVER",
+      "narration": "Arrancar Postgres ignorando corrupción de disco dejó datos silenciosamente rotos. El lunes los cobros están cruzados entre clientes y el caos es total.",
+      "words": 23,
+      "seconds": 10.3
+    },
+    {
+      "id": "F_BBBAA",
+      "outcome": "GAME_OVER",
+      "narration": "Tapar una fuga de cincuenta mil usuarios es delito y bomba de relojería. Cuando los datos aparecen en un foro el martes, la multa y el despido son inmediatos.",
+      "words": 29,
+      "seconds": 13.0
+    },
+    {
+      "id": "F_BBBAB",
+      "outcome": "FINAL_CAOS_CONTROLADO",
+      "narration": "Cometiste el error de abrir antes de tiempo, pero bajar producción y declarar la brecha al instante redujo la sanción y evitó que robaran más datos. Te salvas por los pelos.",
+      "words": 31,
+      "seconds": 13.9
+    },
+    {
+      "id": "F_BBBBA",
+      "outcome": "FINAL_LEYENDA",
+      "narration": "Cazaste la puerta trasera antes de abrir, limpiaste la imagen y rotaste todas las claves y sesiones. Cero datos robados y lunes tranquilo.",
+      "words": 23,
+      "seconds": 10.3
+    },
+    {
+      "id": "F_BBBBB",
+      "outcome": "GAME_OVER",
+      "narration": "Limpiaste el servidor pero dejaste vivos los tokens antiguos. El atacante ya había copiado una sesión de administrador y entró por la puerta grande cinco minutos después.",
+      "words": 27,
+      "seconds": 12.1
+    }
+  ]
+}

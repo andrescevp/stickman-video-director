@@ -1,0 +1,60 @@
+{
+  "id": "F_BBBAA",
+  "series": "El Ransomware del Viernes",
+  "level": 6,
+  "route": "BBBAA",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "GAME_OVER",
+  "options": {
+    "A": "—",
+    "B": "—"
+  },
+  "beats": [
+    {
+      "kind": "reveal",
+      "pose": "thumbsup",
+      "text": "Tapaste una fuga de cincuenta mil usuarios.",
+      "caption": [
+        "Tapaste una fuga de",
+        "cincuenta mil usuarios."
+      ],
+      "screen": [
+        "GAME_OVER"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Es delito y bomba de relojería.",
+      "caption": [
+        "Es delito y bomba",
+        "de relojería."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "El martes los datos aparecen en un foro.",
+      "caption": [
+        "El martes los datos",
+        "aparecen en un foro."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Multa y despido inmediatos.",
+      "caption": [
+        "Multa y despido inmediatos."
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "first sentence has 13 words",
+    "second sentence has 15 words"
+  ]
+}

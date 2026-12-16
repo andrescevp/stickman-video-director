@@ -1,0 +1,131 @@
+{
+  "id": "N5_ABAA",
+  "series": "El Ransomware del Viernes",
+  "level": 5,
+  "route": "ABAA",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "SISTEMA ESTABLE",
+  "options": {
+    "A": "Pagar 2 BTC en una hora",
+    "B": "Auditar egress y activar protocolo"
+  },
+  "beats": [
+    {
+      "kind": "hook",
+      "pose": "panic",
+      "text": "Recuperaste los pedidos y el entorno está limpio.",
+      "caption": [
+        "Recuperaste los pedidos y",
+        "el entorno está limpio."
+      ],
+      "screen": [
+        "SISTEMA ESTABLE"
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "shock",
+      "text": "Pero llega el chantaje.",
+      "caption": [
+        "Pero llega el chantaje."
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "thinking",
+      "text": "Dos bítcoins o publican la base de datos.",
+      "caption": [
+        "Dos bítcoins o publican",
+        "la base de datos."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción A. pagas y te quitas la crisis de encima.",
+      "caption": [
+        "Opción A. pagas y",
+        "te quitas la crisis"
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción B. no pagas.",
+      "caption": [
+        "Opción B. no pagas."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Auditas el tráfico saliente.",
+      "caption": [
+        "Auditas el tráfico saliente."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Activas el protocolo legal.",
+      "caption": [
+        "Activas el protocolo legal."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "defeat",
+      "text": "Dos días más con la web caída.",
+      "caption": [
+        "Dos días más con",
+        "la web caída."
+      ]
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Tres.",
+      "caption": [
+        "Tres."
+      ],
+      "count": 3,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Dos.",
+      "caption": [
+        "Dos."
+      ],
+      "count": 2,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Uno.",
+      "caption": [
+        "Uno."
+      ],
+      "count": 1,
+      "bob": 1
+    },
+    {
+      "kind": "vote",
+      "pose": "thumbsup",
+      "text": "¿A o B?",
+      "caption": [
+        "¿A o B?"
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "bitcoins sin respelling",
+    "la opción B tiene más de 9 palabras"
+  ]
+}

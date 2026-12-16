@@ -1,0 +1,68 @@
+{
+  "id": "F_BBABB",
+  "series": "El Ransomware del Viernes",
+  "level": 6,
+  "route": "BBABB",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "GAME_OVER",
+  "options": {
+    "A": "—",
+    "B": "—"
+  },
+  "beats": [
+    {
+      "kind": "reveal",
+      "pose": "thumbsup",
+      "text": "Arrancaste postgrés ignorando el disco corrupto.",
+      "caption": [
+        "Arrancaste postgrés ignorando el",
+        "disco corrupto."
+      ],
+      "screen": [
+        "GAME_OVER"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Quedaron datos rotos en silencio.",
+      "caption": [
+        "Quedaron datos rotos en",
+        "silencio."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "El lunes, los cobros salen cruzados.",
+      "caption": [
+        "El lunes, los cobros",
+        "salen cruzados."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Los clientes se mezclan.",
+      "caption": [
+        "Los clientes se mezclan."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "El caos es total.",
+      "caption": [
+        "El caos es total."
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "first sentence has 10 words",
+    "second sentence has 13 words"
+  ]
+}

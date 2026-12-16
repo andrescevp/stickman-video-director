@@ -1,0 +1,69 @@
+{
+  "id": "F_BBBAB",
+  "series": "El Ransomware del Viernes",
+  "level": 6,
+  "route": "BBBAB",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "FINAL_CAOS_CONTROLADO",
+  "options": {
+    "A": "—",
+    "B": "—"
+  },
+  "beats": [
+    {
+      "kind": "reveal",
+      "pose": "thumbsup",
+      "text": "Abriste antes de tiempo y fue un error.",
+      "caption": [
+        "Abriste antes de tiempo",
+        "y fue un error."
+      ],
+      "screen": [
+        "FINAL_CAOS_CONTROLADO"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Bajaste producción y declaraste la brecha al instante.",
+      "caption": [
+        "Bajaste producción y declaraste",
+        "la brecha al instante."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Eso redujo la sanción.",
+      "caption": [
+        "Eso redujo la sanción."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Evitó que robaran más datos.",
+      "caption": [
+        "Evitó que robaran más",
+        "datos."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Te salvas por los pelos.",
+      "caption": [
+        "Te salvas por los",
+        "pelos."
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "single sentence of about 29 words",
+    "second sentence has 10 words"
+  ]
+}

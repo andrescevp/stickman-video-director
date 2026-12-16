@@ -1,0 +1,58 @@
+{
+  "id": "F_ABBAA",
+  "series": "El Ransomware del Viernes",
+  "level": 6,
+  "route": "ABBAA",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "GAME_OVER",
+  "options": {
+    "A": "—",
+    "B": "—"
+  },
+  "beats": [
+    {
+      "kind": "reveal",
+      "pose": "thumbsup",
+      "text": "Negociaste.",
+      "caption": [
+        "Negociaste."
+      ],
+      "screen": [
+        "GAME_OVER"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "La puerta trasera seguía cifrando servidores nuevos.",
+      "caption": [
+        "La puerta trasera seguía",
+        "cifrando servidores nuevos."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Pagaste dos veces por no reconstruir limpio.",
+      "caption": [
+        "Pagaste dos veces por",
+        "no reconstruir limpio."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Es el peor final.",
+      "caption": [
+        "Es el peor final."
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "frases de más de 9 palabras"
+  ]
+}

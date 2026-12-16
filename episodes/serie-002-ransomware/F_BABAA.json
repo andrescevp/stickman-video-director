@@ -1,0 +1,53 @@
+{
+  "id": "F_BABAA",
+  "series": "El Ransomware del Viernes",
+  "level": 6,
+  "route": "BABAA",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "GAME_OVER",
+  "options": {
+    "A": "—",
+    "B": "—"
+  },
+  "beats": [
+    {
+      "kind": "reveal",
+      "pose": "thumbsup",
+      "text": "Bloquear una i-pe no sirve de nada.",
+      "caption": [
+        "Bloquear una i-pe no",
+        "sirve de nada."
+      ],
+      "screen": [
+        "GAME_OVER"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "El virus cambió de servidor en diez segundos.",
+      "caption": [
+        "El virus cambió de",
+        "servidor en diez segundos."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Te robó la base de datos entera.",
+      "caption": [
+        "Te robó la base",
+        "de datos entera."
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "frase de más de nueve palabras",
+    "malware en inglés sin respelling",
+    "los dos puntos no se leen bien en TTS"
+  ]
+}

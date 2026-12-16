@@ -1,0 +1,118 @@
+{
+  "id": "N4_AAB",
+  "series": "El Ransomware del Viernes",
+  "level": 4,
+  "route": "AAB",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "VPC AISLADA",
+  "options": {
+    "A": "Aplicar recuperación punto en el tiempo",
+    "B": "Subir solo el backup base limpio"
+  },
+  "beats": [
+    {
+      "kind": "hook",
+      "pose": "panic",
+      "text": "Apagaste toda la red y frenaste el desastre.",
+      "caption": [
+        "Apagaste toda la red",
+        "y frenaste el desastre."
+      ],
+      "screen": [
+        "VPC AISLADA"
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "shock",
+      "text": "Tienes el bacap de las seis.",
+      "caption": [
+        "Tienes el bacap de",
+        "las seis."
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "thinking",
+      "text": "Tienes los lógs de transacciones hasta un minuto antes.",
+      "caption": [
+        "Tienes los lógs de",
+        "transacciones hasta un minuto"
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "panic",
+      "text": "Hasta un minuto antes del ataque.",
+      "caption": [
+        "Hasta un minuto antes",
+        "del ataque."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción A. Recuperas punto en el tiempo con esos lógs.",
+      "caption": [
+        "Opción A. Recuperas punto",
+        "en el tiempo con"
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción B. Subes solo el bacap base limpio.",
+      "caption": [
+        "Opción B. Subes solo",
+        "el bacap base limpio."
+      ]
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Tres.",
+      "caption": [
+        "Tres."
+      ],
+      "count": 3,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Dos.",
+      "caption": [
+        "Dos."
+      ],
+      "count": 2,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Uno.",
+      "caption": [
+        "Uno."
+      ],
+      "count": 1,
+      "bob": 1
+    },
+    {
+      "kind": "vote",
+      "pose": "thumbsup",
+      "text": "¿A o B?",
+      "caption": [
+        "¿A o B?"
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "frases de más de 9 palabras",
+    "spoiler: «para no arriesgarte a reinyectar nada» favorece la B",
+    "«logs» sin respelling"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "F_ABBBB",
+  "series": "El Ransomware del Viernes",
+  "level": 6,
+  "route": "ABBBB",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "FINAL_SUPERVIVENCIA",
+  "options": {
+    "A": "—",
+    "B": "—"
+  },
+  "beats": [
+    {
+      "kind": "reveal",
+      "pose": "thumbsup",
+      "text": "Nadie extrajo datos antes del corte.",
+      "caption": [
+        "Nadie extrajo datos antes",
+        "del corte."
+      ],
+      "screen": [
+        "FINAL_SUPERVIVENCIA"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Lo confirmó el fáierwol.",
+      "caption": [
+        "Lo confirmó el fáierwol."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Denunciaste, no pagaste y recuperaste producción.",
+      "caption": [
+        "Denunciaste, no pagaste y",
+        "recuperaste producción."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Sobreviviste al viernes.",
+      "caption": [
+        "Sobreviviste al viernes."
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "frase de 10 palabras",
+    "firewall sin adaptar para TTS"
+  ]
+}

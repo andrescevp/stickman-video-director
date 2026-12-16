@@ -1,0 +1,68 @@
+{
+  "id": "F_AABAA",
+  "series": "El Ransomware del Viernes",
+  "level": 6,
+  "route": "AABAA",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "GAME_OVER",
+  "options": {
+    "A": "—",
+    "B": "—"
+  },
+  "beats": [
+    {
+      "kind": "reveal",
+      "pose": "thumbsup",
+      "text": "Tenías todo recuperado y decidiste pagar por miedo.",
+      "caption": [
+        "Tenías todo recuperado y",
+        "decidiste pagar por miedo."
+      ],
+      "screen": [
+        "GAME_OVER"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Te estafan dos bitcóin.",
+      "caption": [
+        "Te estafan dos bitcóin."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Además auditoría descubre el pago oculto.",
+      "caption": [
+        "Además auditoría descubre el",
+        "pago oculto."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Regla de oro.",
+      "caption": [
+        "Regla de oro."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Jamás negocies sin verificar si hubo fuga.",
+      "caption": [
+        "Jamás negocies sin verificar",
+        "si hubo fuga."
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "sentences over 9 words",
+    "'bitcoins' not respelled for Spanish TTS"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "F_BBBBB",
+  "series": "El Ransomware del Viernes",
+  "level": 6,
+  "route": "BBBBB",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "GAME_OVER",
+  "options": {
+    "A": "—",
+    "B": "—"
+  },
+  "beats": [
+    {
+      "kind": "reveal",
+      "pose": "thumbsup",
+      "text": "Limpiaste el servidor, pero dejaste vivos los tóquens antiguos.",
+      "caption": [
+        "Limpiaste el servidor, pero",
+        "dejaste vivos los tóquens"
+      ],
+      "screen": [
+        "GAME_OVER"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "El atacante ya había copiado una sesión de administrador.",
+      "caption": [
+        "El atacante ya había",
+        "copiado una sesión de"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Entró por la puerta grande cinco minutos después.",
+      "caption": [
+        "Entró por la puerta",
+        "grande cinco minutos después."
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "second sentence has 18 words",
+    "English term 'tokens' not respelled"
+  ]
+}

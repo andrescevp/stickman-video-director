@@ -1,0 +1,59 @@
+{
+  "id": "F_ABABB",
+  "series": "El Ransomware del Viernes",
+  "level": 6,
+  "route": "ABABB",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "FINAL_CAOS_CONTROLADO",
+  "options": {
+    "A": "—",
+    "B": "—"
+  },
+  "beats": [
+    {
+      "kind": "reveal",
+      "pose": "thumbsup",
+      "text": "Asumir esos veinte minutos perdidos fue duro.",
+      "caption": [
+        "Asumir esos veinte minutos",
+        "perdidos fue duro."
+      ],
+      "screen": [
+        "FINAL_CAOS_CONTROLADO"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Volviste a un estado sano y consistente.",
+      "caption": [
+        "Volviste a un estado",
+        "sano y consistente."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Sin arrastrar basura del servidor infectado.",
+      "caption": [
+        "Sin arrastrar basura del",
+        "servidor infectado."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Sobrevives.",
+      "caption": [
+        "Sobrevives."
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "frases de más de 9 palabras"
+  ]
+}

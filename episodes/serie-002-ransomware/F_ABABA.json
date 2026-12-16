@@ -1,0 +1,51 @@
+{
+  "id": "F_ABABA",
+  "series": "El Ransomware del Viernes",
+  "level": 6,
+  "route": "ABABA",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "GAME_OVER",
+  "options": {
+    "A": "—",
+    "B": "—"
+  },
+  "beats": [
+    {
+      "kind": "reveal",
+      "pose": "thumbsup",
+      "text": "Forzaste reparaciones en caliente sobre tablas corruptas.",
+      "caption": [
+        "Forzaste reparaciones en caliente",
+        "sobre tablas corruptas."
+      ],
+      "screen": [
+        "GAME_OVER"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Destrozaste la consistencia de saldos y facturas.",
+      "caption": [
+        "Destrozaste la consistencia de",
+        "saldos y facturas."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Toca cerrar la tienda todo el fin de semana.",
+      "caption": [
+        "Toca cerrar la tienda",
+        "todo el fin de"
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "primera frase de 14 palabras"
+  ]
+}

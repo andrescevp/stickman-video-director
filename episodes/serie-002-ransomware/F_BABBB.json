@@ -1,0 +1,62 @@
+{
+  "id": "F_BABBB",
+  "series": "El Ransomware del Viernes",
+  "level": 6,
+  "route": "BABBB",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "GAME_OVER",
+  "options": {
+    "A": "—",
+    "B": "—"
+  },
+  "beats": [
+    {
+      "kind": "reveal",
+      "pose": "thumbsup",
+      "text": "Abriste sin copias pensando en el lunes.",
+      "caption": [
+        "Abriste sin copias pensando",
+        "en el lunes."
+      ],
+      "screen": [
+        "GAME_OVER"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "El sábado falló un disco nuevo.",
+      "caption": [
+        "El sábado falló un",
+        "disco nuevo."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Lo perdiste todo para siempre.",
+      "caption": [
+        "Lo perdiste todo para",
+        "siempre."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Sin copias no hay producción.",
+      "caption": [
+        "Sin copias no hay",
+        "producción."
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "backups en inglés",
+    "segunda frase de más de nueve palabras",
+    "mezcla de tiempos verbales"
+  ]
+}

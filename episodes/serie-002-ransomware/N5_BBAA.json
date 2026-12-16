@@ -1,0 +1,156 @@
+{
+  "id": "N5_BBAA",
+  "series": "El Ransomware del Viernes",
+  "level": 5,
+  "route": "BBAA",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "PRODUCCION 100%",
+  "options": {
+    "A": "Pagar en secreto",
+    "B": "Auditar logs de salida y protocolo legal"
+  },
+  "beats": [
+    {
+      "kind": "hook",
+      "pose": "panic",
+      "text": "Producción está al cien por cien.",
+      "caption": [
+        "Producción está al cien",
+        "por cien."
+      ],
+      "screen": [
+        "PRODUCCION 100%"
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "shock",
+      "text": "Recuperaste los pedidos.",
+      "caption": [
+        "Recuperaste los pedidos."
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "thinking",
+      "text": "Pero llega un correo.",
+      "caption": [
+        "Pero llega un correo."
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "panic",
+      "text": "Paga dos bitcóins en una hora.",
+      "caption": [
+        "Paga dos bitcóins en",
+        "una hora."
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "shock",
+      "text": "O publicamos tus usuarios.",
+      "caption": [
+        "O publicamos tus usuarios."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción A. pagas en secreto.",
+      "caption": [
+        "Opción A. pagas en",
+        "secreto."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Acabas el viernes tranquilo.",
+      "caption": [
+        "Acabas el viernes tranquilo."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción B. no pagas.",
+      "caption": [
+        "Opción B. no pagas."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Auditas el tráfico saliente.",
+      "caption": [
+        "Auditas el tráfico saliente."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Activas el protocolo legal.",
+      "caption": [
+        "Activas el protocolo legal."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "defeat",
+      "text": "Dos días más de tienda cerrada.",
+      "caption": [
+        "Dos días más de",
+        "tienda cerrada."
+      ]
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Tres.",
+      "caption": [
+        "Tres."
+      ],
+      "count": 3,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Dos.",
+      "caption": [
+        "Dos."
+      ],
+      "count": 2,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Uno.",
+      "caption": [
+        "Uno."
+      ],
+      "count": 1,
+      "bob": 1
+    },
+    {
+      "kind": "vote",
+      "pose": "thumbsup",
+      "text": "¿A o B?",
+      "caption": [
+        "¿A o B?"
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "frases de más de nueve palabras",
+    "bitcoins sin respelar",
+    "la opción A insinúa tranquilidad y la B suena más correcta"
+  ]
+}

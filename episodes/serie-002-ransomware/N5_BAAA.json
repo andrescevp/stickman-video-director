@@ -1,0 +1,142 @@
+{
+  "id": "N5_BAAA",
+  "series": "El Ransomware del Viernes",
+  "level": 5,
+  "route": "BAAA",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "TODO RECUPERADO",
+  "options": {
+    "A": "Pagar para evitar escándalo",
+    "B": "Verificar tráfico saliente y rechazar"
+  },
+  "beats": [
+    {
+      "kind": "hook",
+      "pose": "panic",
+      "text": "La copia inmutable y los registros te devolvieron todo.",
+      "caption": [
+        "La copia inmutable y",
+        "los registros te devolvieron"
+      ],
+      "screen": [
+        "TODO RECUPERADO"
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "shock",
+      "text": "Todo intacto.",
+      "caption": [
+        "Todo intacto."
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "thinking",
+      "text": "Pero entra un correo.",
+      "caption": [
+        "Pero entra un correo."
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "panic",
+      "text": "Piden dos bítcoins por no filtrar usuarios.",
+      "caption": [
+        "Piden dos bítcoins por",
+        "no filtrar usuarios."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción A. pagas en secreto y duermes.",
+      "caption": [
+        "Opción A. pagas en",
+        "secreto y duermes."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Cierras el portátil.",
+      "caption": [
+        "Cierras el portátil."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción B. rechazas el pago.",
+      "caption": [
+        "Opción B. rechazas el",
+        "pago."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Verificas en los registros si sacaron un solo báit.",
+      "caption": [
+        "Verificas en los registros",
+        "si sacaron un solo"
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "defeat",
+      "text": "Dos días más sin cobrar.",
+      "caption": [
+        "Dos días más sin",
+        "cobrar."
+      ]
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Tres.",
+      "caption": [
+        "Tres."
+      ],
+      "count": 3,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Dos.",
+      "caption": [
+        "Dos."
+      ],
+      "count": 2,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Uno.",
+      "caption": [
+        "Uno."
+      ],
+      "count": 1,
+      "bob": 1
+    },
+    {
+      "kind": "vote",
+      "pose": "thumbsup",
+      "text": "¿A o B?",
+      "caption": [
+        "¿A o B?"
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "frases de más de 9 palabras",
+    "logs, bitcoins y byte sin respelling",
+    "'realmente' y 'un solo byte' cargan la opción B"
+  ]
+}

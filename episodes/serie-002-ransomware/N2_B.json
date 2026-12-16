@@ -1,0 +1,136 @@
+{
+  "id": "N2_B",
+  "series": "El Ransomware del Viernes",
+  "level": 2,
+  "route": "B",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "RED CORTADA",
+  "options": {
+    "A": "Volcar memoria RAM (dump)",
+    "B": "Revocar claves IAM en la nube"
+  },
+  "beats": [
+    {
+      "kind": "hook",
+      "pose": "panic",
+      "text": "Cortaste la red y frenaste el salto.",
+      "caption": [
+        "Cortaste la red y",
+        "frenaste el salto."
+      ],
+      "screen": [
+        "RED CORTADA"
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "shock",
+      "text": "Pero el ransomuer sigue vivo en memoria.",
+      "caption": [
+        "Pero el ransomuer sigue",
+        "vivo en memoria."
+      ]
+    },
+    {
+      "kind": "pressure",
+      "pose": "thinking",
+      "text": "Y tiene tus claves de la nube.",
+      "caption": [
+        "Y tiene tus claves",
+        "de la nube."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción A. Vuelcas la memoria ram ahora mismo.",
+      "caption": [
+        "Opción A. Vuelcas la",
+        "memoria ram ahora mismo."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Buscas la clave de descifrado.",
+      "caption": [
+        "Buscas la clave de",
+        "descifrado."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Opción B. Corres al panel de la nube.",
+      "caption": [
+        "Opción B. Corres al",
+        "panel de la nube."
+      ]
+    },
+    {
+      "kind": "dilemma",
+      "pose": "thinking",
+      "text": "Revocas todas las credenciales antes de tocar el disco.",
+      "caption": [
+        "Revocas todas las credenciales",
+        "antes de tocar el"
+      ]
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Tres.",
+      "caption": [
+        "Tres."
+      ],
+      "count": 3,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Dos.",
+      "caption": [
+        "Dos."
+      ],
+      "count": 2,
+      "bob": 1
+    },
+    {
+      "kind": "countdown",
+      "pose": "shock",
+      "text": "Uno.",
+      "caption": [
+        "Uno."
+      ],
+      "count": 1,
+      "bob": 1
+    },
+    {
+      "kind": "vote",
+      "pose": "thinking",
+      "text": "¿A o B?",
+      "caption": [
+        "¿A o B?"
+      ]
+    },
+    {
+      "kind": "vote",
+      "pose": "thumbsup",
+      "text": "Vota A o B para la siguiente parte.",
+      "caption": [
+        "Vota A o B",
+        "para la siguiente parte."
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "frases de más de nueve palabras",
+    "ransomware sin respeluar",
+    "opción A usa intentar y B suena segura, lo que sesga"
+  ]
+}

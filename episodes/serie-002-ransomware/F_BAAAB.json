@@ -1,0 +1,61 @@
+{
+  "id": "F_BAAAB",
+  "series": "El Ransomware del Viernes",
+  "level": 6,
+  "route": "BAAAB",
+  "voice": {
+    "name": "es-MX-JorgeNeural",
+    "rate": "+8%"
+  },
+  "alert": "FINAL_LEYENDA",
+  "options": {
+    "A": "—",
+    "B": "—"
+  },
+  "beats": [
+    {
+      "kind": "reveal",
+      "pose": "thumbsup",
+      "text": "Cortaste la red en el segundo uno.",
+      "caption": [
+        "Cortaste la red en",
+        "el segundo uno."
+      ],
+      "screen": [
+        "FINAL_LEYENDA"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Protegiste las copias inmutables y recuperaste los pedidos.",
+      "caption": [
+        "Protegiste las copias inmutables",
+        "y recuperaste los pedidos."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Desmontaste el farol con los registros.",
+      "caption": [
+        "Desmontaste el farol con",
+        "los registros."
+      ]
+    },
+    {
+      "kind": "reveal",
+      "pose": "thinking",
+      "text": "Rango sénior desbloqueado.",
+      "caption": [
+        "Rango sénior desbloqueado."
+      ]
+    }
+  ],
+  "reviewed_by": "claude-sonnet",
+  "review_issues": [
+    "primera frase de más de nueve palabras",
+    "logs en inglés",
+    "Senior en inglés"
+  ]
+}
