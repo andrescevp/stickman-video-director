@@ -160,11 +160,13 @@ def command_card(d, label, command, verdict):
     d.text((x0 + 22, y0 + 62), command, font=font("NotoSans.ttf", 34), fill=TERM_FG)
 
 
-def countdown(d, digit, t):
-    pulse = 1.0 + 0.12 * math.sin(t * 12)
+def countdown(d, digit, t, grow=0.0):
+    """Countdown tick. `grow` (0..1) lets a B4 state build across the shot."""
+    pulse = (1.0 + 0.12 * math.sin(t * 12)) * (1.0 + 0.30 * grow)
     size = int(300 * pulse)
     f = font("Anton.ttf", size)
-    d.ellipse([W / 2 - 190, 470, W / 2 + 190, 850], outline=RED, width=8)
+    r = 190 * (1.0 + 0.14 * grow)
+    d.ellipse([W / 2 - r, 660 - r, W / 2 + r, 660 + r], outline=RED, width=8 + int(6 * grow))
     d.text((W / 2, 660), digit, font=f, fill=RED, anchor="mm")
 
 

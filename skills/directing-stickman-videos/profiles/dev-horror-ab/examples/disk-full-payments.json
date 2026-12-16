@@ -6,13 +6,13 @@
   "beats": {
     "hook": {
       "narration": [
-        "Disco lleno en producción.",
-        "Pagos, caídos."
+        "Disco lleno en producción."
       ],
       "visual": "Extreme close-up: stick figure at the desk, monitor glow, red error band, sweat drops."
     },
     "pressure": {
       "narration": [
+        "Pagos, caídos.",
         "El servidor de pagos no escribe.",
         "Los cobros se encolan.",
         "Las alertas suenan una tras otra.",

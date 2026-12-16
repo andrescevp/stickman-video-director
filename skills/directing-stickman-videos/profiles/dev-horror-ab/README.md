@@ -149,6 +149,39 @@ it does not run those styles' review ledgers or acceptance gates, and it does no
 replace them for publishing. Cut placement comes from `timings.json`, so the edit
 follows the actual voice rather than an estimate.
 
+## B4 production build
+
+`b4_project.py` turns the same plan into a real **B4 Survival Thriller** autopilot
+project: three-second shots, one `picture_motion` entry per shot with
+before/mid/after/hold evidence, the `b4-portrait-poster-v1` opening built by
+`scripts/b4-opening.mjs`, timed captions, native-rate narration with an explicit
+`voice.user_override` (B4 rejects any narrator that is not Brian without one),
+ambience, a music bed and countdown SFX.
+
+```bash
+python3 profiles/dev-horror-ab/b4_project.py \
+  --plan <project>/out/plan.json \
+  --timings <project>/timings.json \
+  --audio <project>/narration.wav \
+  --project <project>            # writes art/ + project.json
+
+node scripts/autopilot.mjs validate <project>/project.json
+node scripts/autopilot.mjs preview  <project>/project.json --seconds <duration>
+```
+
+Two authoring rules the validator enforces, learned the hard way:
+
+- **Every shot needs three coherent art states**, not a before/after pair: the
+  `mid` must differ visibly from both ends, or the gate reports a static cut.
+- **The state change must sit inside the declared picture region** and must not
+  touch the rest of the frame; a full-width banner reads as whole-image drift.
+
+`preview` renders the MP4 and writes the picture and typography evidence plus
+their review templates. `render` additionally needs an approved preview, which
+requires two independent reviews (`--picture-review` and `--text-review`) from
+someone other than `picture_motion.author_id`; that gate is deliberately not
+self-approvable.
+
 ## Files
 
 | Path | Role |
